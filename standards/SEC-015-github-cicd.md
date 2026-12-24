@@ -1,6 +1,6 @@
 # SEC-015 — GitHub & CI/CD Security / امنیت GitHub و CI/CD
 
-**Version / نسخه:** 0.9.3-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.4-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

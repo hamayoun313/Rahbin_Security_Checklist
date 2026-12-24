@@ -1,5 +1,21 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.4-draft — 2026-12-24
+
+**English**
+
+- After an audit, each finding is shown with its ID and topic. The agent guides one phase at a time and recommends the next phase when one is done.
+- The developer can name a finding, a topic, or the current phase, then confirm the findings the agent repeats. "Ok, yes, go ahead with the next one" can start the recommended next phase. "Approve all" and "fix everything" are still not approval.
+- Before a fix, the agent explains the side effects and asks for approval. A missing value is asked in plain words, with the ID and topic. The agent never invents the value.
+- This is still not a formal release. The new agent scenarios have not been run.
+
+**دری**
+
+- پس از بررسی، هر یافته با شناسه و موضوع نشان داده می‌شود. ایجنت مرحله به مرحله راهنمایی می‌کند و پس از پایان یک مرحله، مرحلهٔ بعدی را پیشنهاد می‌کند.
+- توسعه‌دهنده می‌تواند یک یافته، یک موضوع یا مرحلهٔ فعلی را نام ببرد و سپس یافته‌هایی را که ایجنت تکرار می‌کند تأیید کند. «باشه، بله، با بعدی ادامه بده» می‌تواند مرحلهٔ پیشنهادی بعدی را آغاز کند. «همه را تأیید کن» و «همه را اصلاح کن» هنوز تأیید نیست.
+- پیش از اصلاح، ایجنت اثرات جانبی را توضیح می‌دهد و تأیید می‌خواهد. مقدار نامعلوم به زبان ساده، با شناسه و موضوع، پرسیده می‌شود. ایجنت هرگز مقدار را از خود نمی‌سازد.
+- این هنوز نشر رسمی نیست. سناریوهای جدید ایجنت اجرا نشده‌اند.
+
 ## 0.9.3-draft — 2026-12-24
 
 **English**

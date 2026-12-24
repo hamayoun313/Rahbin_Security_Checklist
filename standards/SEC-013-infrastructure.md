@@ -1,6 +1,6 @@
 # SEC-013 — Server & Cloud Infrastructure Security / امنیت سرور و زیرساخت ابری
 
-**Version / نسخه:** 0.9.3-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.4-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

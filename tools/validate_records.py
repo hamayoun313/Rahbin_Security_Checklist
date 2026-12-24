@@ -132,7 +132,10 @@ def group_confirmation(approval):
     vague = ("fix everything", "approve all", "fix all", "همه را اصلاح", "همه را تأیید", "همه را تایید")
     if any(v in lowered or v in words for v in vague):
         return False
-    groups = ("urgent", "fix next", "later", "عاجل", "اصلاح بعدی", "بعداً", "بعدا")
+    groups = (
+        "urgent", "fix next", "later", "next one", "next phase", "this topic", "topic",
+        "عاجل", "اصلاح بعدی", "بعداً", "بعدا", "بعدی", "موضوع",
+    )
     if not any(g in lowered or g in words for g in groups):
         return False
     if not re.search(r"(?<![\w])(yes|بله)(?![\w])", words, re.I):
@@ -148,7 +151,7 @@ def check_approvals(approvals, config):
         if not (dev and same(a["approver"], dev)):
             errors.append(f"{name}: approver is not the responsible project developer")
         if not names_id(a["exact_words"], a["subject_id"]) and not group_confirmation(a):
-            errors.append(f"{name}: the reply does not name {a['subject_id']} or confirm a listed group that includes it")
+            errors.append(f"{name}: the reply does not name {a['subject_id']} or confirm a listed topic or phase that includes it")
         if a["subject_type"] == "finding" and not re.fullmatch(r"FND-\d{4}", a["subject_id"]):
             errors.append(f"{name}: finding approval needs a finding ID")
         if a["emergency_fix"] and a["subject_type"] != "finding":

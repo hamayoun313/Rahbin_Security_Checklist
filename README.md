@@ -14,7 +14,7 @@ This repository is public. You can use this draft for a local review. It is not 
 4. The agent will ask: `Should I start?`
 5. Say: `yes go ahead`
 
-That is enough to begin. The agent audits only. It does not change code until you approve the findings, by ID or by confirming one group from the list it shows. Details are in [Using the framework](guides/consuming-projects.md).
+That is enough to begin. The agent audits only. After the audit it shows each finding with its ID and topic, guides one phase at a time, and explains side effects before a fix. It does not change code until you approve that phase or topic and its side effects. Details are in [Using the framework](guides/consuming-projects.md).
 
 **دری**
 
@@ -24,7 +24,7 @@ That is enough to begin. The agent audits only. It does not change code until yo
 4. ایجنت می‌پرسد: `آیا شروع کنم؟`
 5. بگویید: `بله، ادامه بده`
 
-همین برای آغاز کافی است. ایجنت تنها بررسی می‌کند و تا تأیید یافته‌ها، با شناسه یا با تأیید یک گروه از فهرستی که نشان می‌دهد، کد را تغییر نمی‌دهد. جزئیات در [استفاده از چارچوب](guides/consuming-projects.md) است.
+همین برای آغاز کافی است. ایجنت تنها بررسی می‌کند. پس از بررسی هر یافته را با شناسه و موضوع نشان می‌دهد، مرحله به مرحله راهنمایی می‌کند و پیش از اصلاح اثرات جانبی را توضیح می‌دهد. تا تأیید آن مرحله یا موضوع و اثرات جانبی آن، کد را تغییر نمی‌دهد. جزئیات در [استفاده از چارچوب](guides/consuming-projects.md) است.
 
 ## English
 

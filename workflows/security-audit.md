@@ -23,7 +23,7 @@
 
 **Urgent findings.** Stop and report immediately, with secrets redacted. Give the evidence, affected parts, uncertainty and smallest proposed fix. Follow [Approval](finding-approval.md) for an emergency fix, then resume the audit.
 
-After the audit is complete, present the findings in the groups in [Approval](finding-approval.md). Do not change code until a finding is approved by ID, or until the developer confirms the IDs of one named group.
+After the audit is complete, present the findings in the phases in [Approval](finding-approval.md), each with its ID and topic. Guide the developer to the next phase. Do not change code until a finding is approved and its side effects are approved.
 
 Read files and run safe local checks only. Use synthetic data. Do not change project code during the audit.
 
@@ -50,6 +50,6 @@ Read files and run safe local checks only. Use synthetic data. Do not change pro
 
 **یافته‌های عاجل.** توقف کنید و فوراً گزارش دهید و اسرار را پنهان کنید. شواهد، بخش‌های متأثر، میزان عدم اطمینان و کوچک‌ترین اصلاح پیشنهادی را بنویسید. برای اصلاح اضطراری، [روند تأیید](finding-approval.md) را رعایت کنید و سپس بررسی را ادامه دهید.
 
-پس از تکمیل بررسی، یافته‌ها را در گروه‌های [روند تأیید](finding-approval.md) ارائه کنید. تا تأیید یک یافته با شناسه، یا تا تأیید شناسه‌های یک گروه نام‌برده توسط توسعه‌دهنده، کد را تغییر ندهید.
+پس از تکمیل بررسی، یافته‌ها را در مرحله‌های [روند تأیید](finding-approval.md)، هر کدام با شناسه و موضوع، ارائه کنید. توسعه‌دهنده را به مرحلهٔ بعدی راهنمایی کنید. تا تأیید یک یافته و تأیید اثرات جانبی آن، کد را تغییر ندهید.
 
 تنها فایل‌ها را بخوانید و بررسی‌های محلی مصون را اجرا کنید. از معلومات ساختگی استفاده کنید. در جریان بررسی، کد پروژه را تغییر ندهید.

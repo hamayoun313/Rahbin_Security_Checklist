@@ -107,6 +107,11 @@ class Records(unittest.TestCase):
         self.approvals[0]["exact_words"] = "Fix everything."
         self.rejects("does not name FND-0001")
 
+    def test_next_phase_confirmation_is_valid(self):
+        self.approvals[0]["exact_words"] = "Ok, yes, go ahead with the next one."
+        self.approvals[0]["scope"] = "Confirmed next phase: FND-0001 session cookie"
+        self.assertEqual(self.errors(), [])
+
     def test_approve_all_is_not_approval(self):
         self.approvals[0]["exact_words"] = "Approve all."
         self.approvals[0]["scope"] = "FND-0001"
@@ -334,11 +339,16 @@ class Framework(unittest.TestCase):
     def test_group_approval_is_documented(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         approval = (ROOT / "workflows" / "finding-approval.md").read_text(encoding="utf-8")
-        self.assertIn("Start with Urgent. Go ahead.", (ROOT / "guides" / "consuming-projects.md").read_text(encoding="utf-8"))
+        consuming = (ROOT / "guides" / "consuming-projects.md").read_text(encoding="utf-8")
+        self.assertIn("Start with Urgent. Go ahead.", consuming)
+        self.assertIn("Ok, yes, go ahead with the next one.", consuming)
         self.assertIn("Approve all", agents)
-        self.assertIn("Needs a number", approval)
+        self.assertIn("Needs a value", approval)
+        self.assertIn("side effects", approval)
         self.assertIn("نیاز به مقدار", approval)
+        self.assertIn("اثرات جانبی", approval)
         self.assertIn("از عاجل آغاز کن", approval)
+        self.assertIn("با بعدی ادامه بده", approval)
 
     def test_tools_have_no_network_or_process_access(self):
         allowed = {"argparse", "json", "re", "sys", "datetime", "pathlib", "decimal", "common", "cvss4"}

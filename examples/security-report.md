@@ -7,7 +7,7 @@ This report covers only the controls listed below. It is not a certification. / 
 | Field / مورد | Value / مقدار |
 |---|---|
 | Project / پروژه | example-shop |
-| Framework version / نسخهٔ چارچوب | 0.9.3-draft |
+| Framework version / نسخهٔ چارچوب | 0.9.4-draft |
 | Audit status / وضعیت بررسی | complete / تکمیل |
 | Trigger / دلیل آغاز | entry_prompt (Dev Example) |
 | Branch and commit / برنچ و کامیت | develop @ example-commit |

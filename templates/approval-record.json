@@ -9,7 +9,7 @@
     "decided_at": "2000-01-01T00:00:00Z",
     "source": "direct_session_reply",
     "session_reference": "REPLACE",
-    "exact_words": "REPLACE with the reply that names FND-0001, or with the group request and the confirmation",
-    "scope": "REPLACE; for a group confirmation, name the confirmed finding IDs"
+    "exact_words": "REPLACE with the reply that names FND-0001, or with the topic or phase request and the confirmation",
+    "scope": "REPLACE; for a topic or phase confirmation, name each confirmed finding ID with its topic, and the approved side effects"
   }
 ]

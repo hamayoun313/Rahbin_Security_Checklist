@@ -12,7 +12,7 @@
 - **What was recorded:** The responsible project developer asked in this session to mark the Dari comparison done. A fluent Dari reader compared the English and Dari texts.
 - **Reviewer name:** not given.
 - **Limit:** This record follows that instruction. It does not name the reader, and it does not list each file that was compared.
-- **Later text:** The group-approval wording added in 0.9.3-draft was not compared by a fluent Dari reader.
+- **Later text:** The group-approval wording added in 0.9.3-draft, and the topic, phase and side-effect wording added in 0.9.4-draft, were not compared by a fluent Dari reader.
 
 **دری**
 
@@ -20,7 +20,7 @@
 - **آنچه ثبت شد:** توسعه‌دهندهٔ مسئول پروژه در این گفتگو خواست مقایسهٔ دری انجام‌شده علامت بخورد. یک خوانندهٔ مسلط به دری متن انگلیسی و دری را مقایسه کرده است.
 - **نام خواننده:** داده نشده است.
 - **حد این ثبت:** این ثبت همان دستور را دنبال می‌کند. نام خواننده را نمی‌نویسد و فهرست هر فایل مقایسه‌شده را ندارد.
-- **متن بعدی:** متن تأیید گروه که در 0.9.3-draft افزوده شد، توسط خوانندهٔ مسلط به دری مقایسه نشده است.
+- **متن بعدی:** متن تأیید گروه که در 0.9.3-draft افزوده شد، و متن موضوع، مرحله و اثر جانبی که در 0.9.4-draft افزوده شد، توسط خوانندهٔ مسلط به دری مقایسه نشده است.
 
 ## Source map / نقشهٔ منابع
 

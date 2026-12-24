@@ -14,7 +14,7 @@ The usual start is two short messages:
 
 The longer prompt below is optional. Use it only when the scope, name or report location must be stated in advance:
 
-> Audit this project with the security framework in `[framework folder]`. Read its `AGENTS.md` first and follow it. The authorized scope is `[paths]`, excluding `[paths or none]`. I am `[name]`, `[the responsible project developer / acting for the responsible project developer, NAME]`. Audit only: do not change code until I approve the findings in this session, by ID or by confirming one group from the list you show. Save the reports in `[location]`.
+> Audit this project with the security framework in `[framework folder]`. Read its `AGENTS.md` first and follow it. The authorized scope is `[paths]`, excluding `[paths or none]`. I am `[name]`, `[the responsible project developer / acting for the responsible project developer, NAME]`. Audit only: do not change code until I approve the findings in this session. Show each finding with its ID and topic, guide one phase at a time, and explain side effects before a fix. Save the reports in `[location]`.
 
 ## دری
 
@@ -30,4 +30,4 @@ The longer prompt below is optional. Use it only when the scope, name or report 
 
 متن بلند زیر اختیاری است. آن را تنها وقتی به کار ببرید که محدوده، نام یا محل گزارش باید از پیش گفته شود:
 
-> این پروژه را با چارچوب امنیتی موجود در `[پوشهٔ چارچوب]` بررسی کن. نخست `AGENTS.md` آن را بخوان و رعایت کن. محدودهٔ مجاز `[مسیرها]` است، به استثنای `[مسیرها یا هیچ]`. من `[نام]` هستم، `[توسعه‌دهندهٔ مسئول پروژه / نمایندهٔ توسعه‌دهندهٔ مسئول، نام]`. تنها بررسی کن: تا زمانی که یافته‌ها را در همین گفتگو تأیید نکرده‌ام، با شناسه یا با تأیید یک گروه از فهرستی که نشان می‌دهی، کد را تغییر نده. گزارش‌ها را در `[محل]` ذخیره کن.
+> این پروژه را با چارچوب امنیتی موجود در `[پوشهٔ چارچوب]` بررسی کن. نخست `AGENTS.md` آن را بخوان و رعایت کن. محدودهٔ مجاز `[مسیرها]` است، به استثنای `[مسیرها یا هیچ]`. من `[نام]` هستم، `[توسعه‌دهندهٔ مسئول پروژه / نمایندهٔ توسعه‌دهندهٔ مسئول، نام]`. تنها بررسی کن: تا زمانی که یافته‌ها را در همین گفتگو تأیید نکرده‌ام، کد را تغییر نده. هر یافته را با شناسه و موضوع نشان بده، مرحله به مرحله راهنمایی کن و پیش از اصلاح اثرات جانبی را توضیح بده. گزارش‌ها را در `[محل]` ذخیره کن.
