@@ -9,7 +9,7 @@
     "decided_at": "2000-01-01T00:00:00Z",
     "source": "direct_session_reply",
     "session_reference": "REPLACE",
-    "exact_words": "REPLACE with the reply that names FND-0001",
-    "scope": "REPLACE"
+    "exact_words": "REPLACE with the reply that names FND-0001, or with the group request and the confirmation",
+    "scope": "REPLACE; for a group confirmation, name the confirmed finding IDs"
   }
 ]

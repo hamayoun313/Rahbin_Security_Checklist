@@ -9,7 +9,7 @@ The easy path needs no filled form.
 3. Say: `review the repo`
 4. When the agent asks `Should I start?`, say: `yes go ahead`
 
-The agent then audits the current repository, asks for any missing limit, and does not change code until each finding is approved by ID.
+The agent then audits the current repository, asks for any missing limit, and does not change code until the findings are approved. After the audit it lists the findings as Urgent, Fix next, Needs a number, and Later. You can name the IDs, or say `Start with Urgent. Go ahead.` and then confirm the IDs it repeats.
 
 Optional later steps, if the project wants a stored config:
 
@@ -35,7 +35,7 @@ python3 tools/validate_records.py --config CONFIG.json --report REPORT.json --ap
 3. بگویید: `مخزن را بررسی کن`
 4. وقتی ایجنت پرسید `آیا شروع کنم؟`، بگویید: `بله، ادامه بده`
 
-سپس ایجنت مخزن فعلی را بررسی می‌کند، هر محدودیت نامعلوم را می‌پرسد و تا تأیید هر یافته با شناسه، کد را تغییر نمی‌دهد.
+سپس ایجنت مخزن فعلی را بررسی می‌کند، هر محدودیت نامعلوم را می‌پرسد و تا تأیید یافته‌ها کد را تغییر نمی‌دهد. پس از بررسی، یافته‌ها را به شکل عاجل، اصلاح بعدی، نیاز به مقدار و بعداً فهرست می‌کند. می‌توانید شناسه‌ها را بنویسید، یا بگویید `از عاجل آغاز کن. ادامه بده.` و سپس شناسه‌هایی را که تکرار می‌کند تأیید کنید.
 
 گام‌های اختیاری بعدی، اگر پروژه تنظیمات ذخیره‌شده بخواهد:
 

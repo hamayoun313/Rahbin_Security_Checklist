@@ -122,6 +122,24 @@ def check_severity(f):
     return errors
 
 
+def names_id(text, subject_id):
+    return bool(re.search(rf"(?<![\w-]){re.escape(subject_id)}(?![\w-])", text or ""))
+
+
+def group_confirmation(approval):
+    words = approval["exact_words"]
+    lowered = words.casefold()
+    vague = ("fix everything", "approve all", "fix all", "همه را اصلاح", "همه را تأیید", "همه را تایید")
+    if any(v in lowered or v in words for v in vague):
+        return False
+    groups = ("urgent", "fix next", "later", "عاجل", "اصلاح بعدی", "بعداً", "بعدا")
+    if not any(g in lowered or g in words for g in groups):
+        return False
+    if not re.search(r"(?<![\w])(yes|بله)(?![\w])", words, re.I):
+        return False
+    return names_id(approval.get("scope", ""), approval["subject_id"])
+
+
 def check_approvals(approvals, config):
     errors = duplicates(approvals, "approval_id")
     dev = config["responsible_developer"]
@@ -129,8 +147,8 @@ def check_approvals(approvals, config):
         name = a["approval_id"]
         if not (dev and same(a["approver"], dev)):
             errors.append(f"{name}: approver is not the responsible project developer")
-        if not re.search(rf"(?<![\w-]){re.escape(a['subject_id'])}(?![\w-])", a["exact_words"]):
-            errors.append(f"{name}: the reply does not name {a['subject_id']}")
+        if not names_id(a["exact_words"], a["subject_id"]) and not group_confirmation(a):
+            errors.append(f"{name}: the reply does not name {a['subject_id']} or confirm a listed group that includes it")
         if a["subject_type"] == "finding" and not re.fullmatch(r"FND-\d{4}", a["subject_id"]):
             errors.append(f"{name}: finding approval needs a finding ID")
         if a["emergency_fix"] and a["subject_type"] != "finding":

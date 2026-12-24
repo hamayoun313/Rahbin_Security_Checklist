@@ -1,19 +1,37 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.3-draft — 2026-12-24
+
+**English**
+
+- After an audit, the agent lists findings as Urgent, Fix next, Needs a number, and Later.
+- The developer can still name finding IDs. They can also name one group, then confirm the IDs the agent repeats. "Approve all" and "fix everything" are still not approval.
+- The agent fixes only the confirmed group, then stops and asks before the next group. A missing limit is still asked for and is never invented. A Critical exception still needs the second person.
+- This is still not a formal release. The new agent scenarios have not been run.
+
+**دری**
+
+- پس از بررسی، ایجنت یافته‌ها را به شکل عاجل، اصلاح بعدی، نیاز به مقدار و بعداً فهرست می‌کند.
+- توسعه‌دهنده هنوز می‌تواند شناسهٔ یافته‌ها را بنویسد. همچنین می‌تواند یک گروه را نام ببرد و سپس شناسه‌هایی را که ایجنت تکرار می‌کند تأیید کند. «همه را تأیید کن» و «همه را اصلاح کن» هنوز تأیید نیست.
+- ایجنت تنها گروه تأییدشده را اصلاح می‌کند، سپس توقف می‌کند و پیش از گروه بعدی می‌پرسد. محدودیت نامعلوم هنوز پرسیده می‌شود و هرگز از خود ساخته نمی‌شود. استثنای حیاتی هنوز به شخص دوم نیاز دارد.
+- این هنوز نشر رسمی نیست. سناریوهای جدید ایجنت اجرا نشده‌اند.
+
 ## 0.9.2-draft — 2026-12-24
 
 **English**
 
 - All 21 modules, SEC-001 to SEC-021, are approved. Control baselines were already approved.
 - The Dari comparison is recorded in [release checks](references/release-checks.md). The reviewer name was not given.
-- The 18 listed sources were rechecked on 2026-12-24. Unread parts stay recorded in the source map. Sources for SEC-006, SEC-007, SEC-008, SEC-009, SEC-010, SEC-011, SEC-013, SEC-018 and SEC-019 are still missing.
+- The 18 listed sources were rechecked on 2026-12-24. Unread parts stay recorded in the source map.
+- Sources were added for SEC-006, SEC-007, SEC-008, SEC-009, SEC-010, SEC-011, SEC-013, SEC-018 and SEC-019. Dates, versions and unread parts are in the source map. No approved control text changed.
 - This is still not a formal release. The version stays a draft until the remaining release checks are done.
 
 **دری**
 
 - هر ۲۱ معیار، SEC-001 تا SEC-021، تأیید شدند. سطح پایهٔ کنترول‌ها از پیش تأیید شده بود.
 - مقایسهٔ دری در [بررسی‌های نشر](references/release-checks.md) ثبت شد. نام خواننده داده نشده است.
-- هر ۱۸ منبع فهرست‌شده در 2026-12-24 دوباره بررسی شد. بخش‌های خوانده‌نشده در نقشهٔ منابع ثبت مانده‌اند. منابع SEC-006، SEC-007، SEC-008، SEC-009، SEC-010، SEC-011، SEC-013، SEC-018 و SEC-019 هنوز موجود نیست.
+- هر ۱۸ منبع فهرست‌شده در 2026-12-24 دوباره بررسی شد. بخش‌های خوانده‌نشده در نقشهٔ منابع ثبت مانده‌اند.
+- برای SEC-006، SEC-007، SEC-008، SEC-009، SEC-010، SEC-011، SEC-013، SEC-018 و SEC-019 منبع افزوده شد. تاریخ، نسخه و بخش خوانده‌نشده در نقشهٔ منابع است. متن هیچ کنترول تأییدشده تغییر نکرد.
 - این هنوز نشر رسمی نیست. نسخه تا انجام بررسی‌های باقی‌ماندهٔ نشر پیش‌نویس می‌ماند.
 
 ## 0.9.1-draft — 2026-12-24

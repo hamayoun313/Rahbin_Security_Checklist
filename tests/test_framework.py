@@ -107,6 +107,26 @@ class Records(unittest.TestCase):
         self.approvals[0]["exact_words"] = "Fix everything."
         self.rejects("does not name FND-0001")
 
+    def test_approve_all_is_not_approval(self):
+        self.approvals[0]["exact_words"] = "Approve all."
+        self.approvals[0]["scope"] = "FND-0001"
+        self.rejects("does not name FND-0001")
+
+    def test_group_start_without_confirmation(self):
+        self.approvals[0]["exact_words"] = "Start with Urgent. Go ahead."
+        self.approvals[0]["scope"] = "FND-0001"
+        self.rejects("does not name FND-0001")
+
+    def test_group_confirmation_is_valid(self):
+        self.approvals[0]["exact_words"] = "Start with Urgent. Go ahead.\nyes"
+        self.approvals[0]["scope"] = "Confirmed urgent group: FND-0001"
+        self.assertEqual(self.errors(), [])
+
+    def test_group_confirmation_must_include_the_finding(self):
+        self.approvals[0]["exact_words"] = "Start with Urgent. Go ahead.\nyes"
+        self.approvals[0]["scope"] = "Confirmed urgent group: FND-0002"
+        self.rejects("does not name FND-0001")
+
     def test_reply_with_longer_id(self):
         self.approvals[0]["exact_words"] = "Approve FND-00011."
         self.rejects("does not name FND-0001")
@@ -310,6 +330,15 @@ class Framework(unittest.TestCase):
         self.assertIn("بله، ادامه بده", agents)
         self.assertEqual(vf.block(agents, "trigger-en"), vf.block(prompt, "trigger-en"))
         self.assertIn("easy_start", schema)
+
+    def test_group_approval_is_documented(self):
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        approval = (ROOT / "workflows" / "finding-approval.md").read_text(encoding="utf-8")
+        self.assertIn("Start with Urgent. Go ahead.", (ROOT / "guides" / "consuming-projects.md").read_text(encoding="utf-8"))
+        self.assertIn("Approve all", agents)
+        self.assertIn("Needs a number", approval)
+        self.assertIn("نیاز به مقدار", approval)
+        self.assertIn("از عاجل آغاز کن", approval)
 
     def test_tools_have_no_network_or_process_access(self):
         allowed = {"argparse", "json", "re", "sys", "datetime", "pathlib", "decimal", "common", "cvss4"}

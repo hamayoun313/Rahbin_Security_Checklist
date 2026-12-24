@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Approval record",
-  "description": "A log of a direct reply in the session. The record itself is not an approval.",
+  "description": "A log of a direct reply in the session. The reply may name the finding ID, or name a listed group and then confirm the IDs the agent repeated. The record itself is not an approval.",
   "type": "object",
   "properties": {
     "approval_id": {

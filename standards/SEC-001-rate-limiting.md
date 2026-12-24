@@ -1,6 +1,6 @@
 # SEC-001 — Rate Limiting & Abuse Prevention / محدودسازی درخواست‌ها و جلوگیری از سوءاستفاده
 
-**Version / نسخه:** 0.9.2-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.3-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

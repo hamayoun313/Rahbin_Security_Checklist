@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "report_id": "example-report-1",
-  "framework_version": "0.9.2-draft",
+  "framework_version": "0.9.3-draft",
   "project_id": "example-shop",
   "audit_trigger": "entry_prompt",
   "triggered_by": "Dev Example",
