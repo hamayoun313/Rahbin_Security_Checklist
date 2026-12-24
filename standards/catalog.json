@@ -1,10 +1,10 @@
 {
-  "version": "0.9.0-draft",
+  "version": "0.9.2-draft",
   "modules": [
     {
       "id": "SEC-001",
       "title": "Rate Limiting & Abuse Prevention",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-001-rate-limiting.md",
       "controls": [
         {
@@ -84,7 +84,7 @@
     {
       "id": "SEC-002",
       "title": "Authentication & Password Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-002-authentication.md",
       "controls": [
         {
@@ -164,7 +164,7 @@
     {
       "id": "SEC-003",
       "title": "Authorization & Access Control",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-003-authorization.md",
       "controls": [
         {
@@ -226,7 +226,7 @@
     {
       "id": "SEC-004",
       "title": "Session, JWT & Token Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-004-sessions.md",
       "controls": [
         {
@@ -294,7 +294,7 @@
     {
       "id": "SEC-005",
       "title": "API Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-005-api.md",
       "controls": [
         {
@@ -368,7 +368,7 @@
     {
       "id": "SEC-006",
       "title": "Database Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-006-database.md",
       "controls": [
         {
@@ -436,7 +436,7 @@
     {
       "id": "SEC-007",
       "title": "Input Validation & Injection Prevention",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-007-input-injection.md",
       "controls": [
         {
@@ -498,7 +498,7 @@
     {
       "id": "SEC-008",
       "title": "File Upload & Storage Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-008-file-upload.md",
       "controls": [
         {
@@ -566,7 +566,7 @@
     {
       "id": "SEC-009",
       "title": "Secrets & Environment Variables",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-009-secrets.md",
       "controls": [
         {
@@ -628,7 +628,7 @@
     {
       "id": "SEC-010",
       "title": "Encryption & Data Protection",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-010-encryption.md",
       "controls": [
         {
@@ -696,7 +696,7 @@
     {
       "id": "SEC-011",
       "title": "Web Application Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-011-web-application.md",
       "controls": [
         {
@@ -764,7 +764,7 @@
     {
       "id": "SEC-012",
       "title": "Mobile Application Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-012-mobile-application.md",
       "controls": [
         {
@@ -832,7 +832,7 @@
     {
       "id": "SEC-013",
       "title": "Server & Cloud Infrastructure Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-013-infrastructure.md",
       "controls": [
         {
@@ -900,7 +900,7 @@
     {
       "id": "SEC-014",
       "title": "Dependencies & Supply Chain Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-014-dependencies.md",
       "controls": [
         {
@@ -962,7 +962,7 @@
     {
       "id": "SEC-015",
       "title": "GitHub & CI/CD Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-015-github-cicd.md",
       "controls": [
         {
@@ -1030,7 +1030,7 @@
     {
       "id": "SEC-016",
       "title": "Logging, Monitoring & Security Alerts",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-016-logging-alerts.md",
       "controls": [
         {
@@ -1092,7 +1092,7 @@
     {
       "id": "SEC-017",
       "title": "Backup & Disaster Recovery",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-017-backup-recovery.md",
       "controls": [
         {
@@ -1148,7 +1148,7 @@
     {
       "id": "SEC-018",
       "title": "Payment Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-018-payment.md",
       "controls": [
         {
@@ -1222,7 +1222,7 @@
     {
       "id": "SEC-019",
       "title": "Privacy & User Data Protection",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-019-privacy.md",
       "controls": [
         {
@@ -1290,7 +1290,7 @@
     {
       "id": "SEC-020",
       "title": "Security Testing & Incident Response",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-020-testing-incidents.md",
       "controls": [
         {
@@ -1358,7 +1358,7 @@
     {
       "id": "SEC-021",
       "title": "AI & LLM Application Security",
-      "status": "draft",
+      "status": "approved",
       "file": "SEC-021-ai-llm.md",
       "controls": [
         {

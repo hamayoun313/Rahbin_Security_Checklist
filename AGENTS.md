@@ -1,8 +1,8 @@
 # Agent rules / قوانین ایجنت
 
-This file is a map and a short list of binding rules. Load a linked file when you need it.
+This file is a map and a short list of binding rules. Load a linked file when you need it. Do not follow `planning/Agent.md`; that file is a historical planning brief.
 
-این فایل راهنما و فهرست کوتاه قوانین الزامی است. هر فایل مرتبط را هنگام نیاز بخوانید.
+این فایل راهنما و فهرست کوتاه قوانین الزامی است. هر فایل مرتبط را هنگام نیاز بخوانید. فایل `planning/Agent.md` را رعایت نکنید؛ آن فایل سند تاریخی پلان است.
 
 ## English
 

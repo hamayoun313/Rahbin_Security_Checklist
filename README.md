@@ -30,7 +30,7 @@ That is enough to begin. The agent audits only. It does not change code until yo
 
 This framework holds the company's security requirements in one place. Authorized AI coding agents use it to audit a project, propose fixes, apply the fixes a developer approves, test them and report the results.
 
-**Status:** draft, usable for a local review, not a formal release. All 21 modules, SEC-001 to SEC-021, are written as drafts. They still need the checks listed in [Contribution and release](guides/contribution-and-release.md). See the [catalog](standards/catalog.json).
+**Status:** draft version, usable for a local review, not a formal release. All 21 modules, SEC-001 to SEC-021, are approved. The remaining release checks are listed in [Contribution and release](guides/contribution-and-release.md). See the [catalog](standards/catalog.json).
 
 | Need | Go to |
 |---|---|
@@ -81,7 +81,7 @@ Passing checks show that the framework files are consistent. They do not show th
 
 این چارچوب نیازمندی‌های امنیتی شرکت را در یک محل نگه می‌دارد. ایجنت‌های مجاز برنامه‌نویسی از آن برای بررسی پروژه، پیشنهاد اصلاحات، تطبیق اصلاحاتی که توسعه‌دهنده تأیید می‌کند، آزمایش و گزارش نتایج استفاده می‌کنند.
 
-**وضعیت:** پیش‌نویس است، برای بررسی محلی قابل استفاده است و نشر رسمی نیست. هر ۲۱ معیار، SEC-001 تا SEC-021، به‌صورت پیش‌نویس نوشته شده‌اند. بررسی‌های [مشارکت و نشر](guides/contribution-and-release.md) هنوز لازم است. [فهرست معیارها](standards/catalog.json) را ببینید.
+**وضعیت:** نسخه پیش‌نویس است، برای بررسی محلی قابل استفاده است و نشر رسمی نیست. هر ۲۱ معیار، SEC-001 تا SEC-021، تأیید شده‌اند. بررسی‌های باقی‌ماندهٔ نشر در [مشارکت و نشر](guides/contribution-and-release.md) آمده است. [فهرست معیارها](standards/catalog.json) را ببینید.
 
 این مخزن عمومی است. این پیش‌نویس را می‌توان برای بررسی محلی استفاده کرد. نشر رسمی نیست و ادعای تصدیق‌نامه ندارد. گزارش، یافته، تأیید یا راز هیچ پروژه‌ای را در اینجا نگذارید.
 

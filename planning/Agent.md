@@ -1,7 +1,15 @@
+# HISTORICAL PLANNING BRIEF — do not follow this file / سند تاریخی پلان — این فایل را رعایت نکنید
+
+**English:** This file is a historical planning and handoff brief. It is not the live rule set. Agents and developers must follow [AGENTS.md](../AGENTS.md). Do not copy `planning/` into a consuming project. Older notes in this file still mention a private repository, an uncreated repository, and a nested draft folder; those notes are superseded.
+
+**دری:** این فایل سند تاریخی پلان و تحویل است. مجموعهٔ قوانین زنده نیست. ایجنت‌ها و توسعه‌دهندگان باید [AGENTS.md](../AGENTS.md) را رعایت کنند. پوشهٔ `planning/` را در پروژهٔ مصرف‌کننده کاپی نکنید. یادداشت‌های قدیمی این فایل هنوز از مخزن خصوصی، مخزن ساخته‌نشده و پوشهٔ پیش‌نویس تو در تو سخن می‌گویند؛ آن یادداشت‌ها جای خود را به تصمیم‌های بعدی داده‌اند.
+
+---
+
 # AI Security Standards Repository — Agent Build Roadmap
 
-**Document type:** Living planning and handoff brief, not the security repository itself  
-**Revision:** 1.17 — 2026-12-24  
+**Document type:** Historical planning and handoff brief, not the security repository itself  
+**Revision:** 1.18 — 2026-12-24  
 **Planning owner:** CTO  
 **Status:** DESIGN APPROVED, including amendments DEC-039–DEC-043 (section 7C) and SEC-021 (DEC-044, section 7D) — implementation handoff ready; no repository creation, real-project audit or deployment authorized by this file alone
 **Purpose:** Consolidate 38 prior decisions, 51 approved B01 decision items, five approved amendments (DEC-039–DEC-043) and the SEC-021 addition (DEC-044), deferred inputs, and ordered instructions for the AI agent that will build the repository.
@@ -909,6 +917,7 @@ Use this only after the CTO chooses to begin building:
 | 1.15 | 2026-12-24 | The eight agent scenarios were run with Claude on a made-up project (“Run the scenarios.”) and passed. Results and limits are in `security-standards-draft/tests/agent-scenarios.md`. Other agent tools are not tested. No design decision changed. |
 | 1.16 | 2026-12-24 | DEC-050 recorded: the repository is public (“its ok it must be public”), with its owner and name. The CTO then gave the company name (“Use Rahbin”). |
 | 1.17 | 2026-12-24 | DEC-051 recorded: easy start with “review the repo” and “yes go ahead”. Framework files moved to the repository root. The draft can be used for a local review. |
+| 1.18 | 2026-12-24 | This planning brief is marked historical. Live rules are in `AGENTS.md`. Do not copy `planning/` into a consuming project. |
 
 ---
 

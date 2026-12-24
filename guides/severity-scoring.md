@@ -4,7 +4,7 @@
 
 A finding's severity measures the actual weakness found. A control's baseline measures how important the control is. Keep them separate.
 
-**1. CVSS v4.0.** Use it when evidence supports the metrics. Record the version, full vector, score, label and rationale. In the rationale, name the metric groups used: CVSS-B (base only), CVSS-BT (with threat), CVSS-BE (with environment) or CVSS-BTE (all three). Calculate the score with an approved CVSS v4.0 calculator; the framework's validator checks the vector's shape and the label but does not calculate the score.
+**1. CVSS v4.0.** Use it when evidence supports the metrics. Record the version, full vector, score, label and rationale. In the rationale, name the metric groups used: CVSS-B (base only), CVSS-BT (with threat), CVSS-BE (with environment) or CVSS-BTE (all three). The framework's validator calculates the CVSS v4.0 score from the vector and rejects a score that does not match.
 
 | Score | Label |
 |---|---|
@@ -36,7 +36,7 @@ Never compare a CVSS score with a matrix score. Record business priority separat
 
 شدت یافته، ضعف واقعی پیداشده را می‌سنجد. سطح پایهٔ کنترول، اهمیت آن کنترول را نشان می‌دهد. این دو را جدا نگه دارید.
 
-**۱. CVSS v4.0.** زمانی استفاده کنید که شواهد برای معیارهای آن کافی باشد. نسخه، بردار کامل، نمره، برچسب و دلیل را ثبت کنید. در دلیل، گروه‌های استفاده‌شده را بنویسید: CVSS-B (تنها پایه)، CVSS-BT (با تهدید)، CVSS-BE (با محیط) یا CVSS-BTE (هر سه). نمره را با ماشین‌حساب تأییدشدهٔ CVSS v4.0 محاسبه کنید؛ ابزار چارچوب شکل بردار و برچسب را بررسی می‌کند، اما نمره را محاسبه نمی‌کند. برچسب‌ها: 0.0 هیچ (None)، 0.1–3.9 کم (Low)، 4.0–6.9 متوسط (Medium)، 7.0–8.9 زیاد (High)، 9.0–10.0 حیاتی (Critical).
+**۱. CVSS v4.0.** زمانی استفاده کنید که شواهد برای معیارهای آن کافی باشد. نسخه، بردار کامل، نمره، برچسب و دلیل را ثبت کنید. در دلیل، گروه‌های استفاده‌شده را بنویسید: CVSS-B (تنها پایه)، CVSS-BT (با تهدید)، CVSS-BE (با محیط) یا CVSS-BTE (هر سه). ابزار چارچوب نمرهٔ CVSS v4.0 را از روی بردار محاسبه می‌کند و نمره‌ای را که با بردار مطابق نباشد رد می‌کند. برچسب‌ها: 0.0 هیچ (None)، 0.1–3.9 کم (Low)، 4.0–6.9 متوسط (Medium)، 7.0–8.9 زیاد (High)، 9.0–10.0 حیاتی (Critical).
 
 **۲. جدول خطر.** زمانی استفاده کنید که CVSS مناسب نیست، مثلاً نبود یک روند کاری. نمره = احتمال × تأثیر.
 

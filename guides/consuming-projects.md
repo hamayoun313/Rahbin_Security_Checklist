@@ -4,7 +4,7 @@
 
 The easy path needs no filled form.
 
-1. Download or copy this repository into the project, or open a project that already contains these files.
+1. Download or copy this repository into the project, or open a project that already contains these files. Copy the framework files. Do not copy `planning/`; that folder is a historical planning brief.
 2. Open the project in the coding agent.
 3. Say: `review the repo`
 4. When the agent asks `Should I start?`, say: `yes go ahead`
@@ -30,7 +30,7 @@ python3 tools/validate_records.py --config CONFIG.json --report REPORT.json --ap
 
 راه آسان به فرم پرشده نیاز ندارد.
 
-1. این مخزن را دانلود یا در پروژه کاپی کنید، یا پروژه‌ای را باز کنید که این فایل‌ها را دارد.
+1. این مخزن را دانلود یا در پروژه کاپی کنید، یا پروژه‌ای را باز کنید که این فایل‌ها را دارد. فایل‌های چارچوب را کاپی کنید. پوشهٔ `planning/` را کاپی نکنید؛ آن پوشه سند تاریخی پلان است.
 2. پروژه را در ایجنت برنامه‌نویسی باز کنید.
 3. بگویید: `مخزن را بررسی کن`
 4. وقتی ایجنت پرسید `آیا شروع کنم؟`، بگویید: `بله، ادامه بده`

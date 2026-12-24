@@ -117,9 +117,17 @@ def check_schemas():
 def check_version(cat):
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     first = re.search(r"^## (\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    errors = []
     if cat["version"] != version or not first or first.group(1) != version:
-        return ["VERSION, catalog and changelog do not match"]
-    return []
+        errors.append("VERSION, catalog and changelog do not match")
+    for module in cat["modules"]:
+        if not module["file"]:
+            continue
+        text = (ROOT / "standards" / module["file"]).read_text(encoding="utf-8")
+        header = re.search(r"\*\*Version / نسخه:\*\* (\S+)", text)
+        if not header or header.group(1) != version:
+            errors.append(f"{module['id']}: standard version does not match VERSION")
+    return errors
 
 
 def check_release(cat):

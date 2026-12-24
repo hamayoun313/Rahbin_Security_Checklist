@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import validate_framework as vf  # noqa: E402
 import validate_records as vr  # noqa: E402
 from common import catalog, cvss_label, load, matrix_label  # noqa: E402
+from cvss4 import score as cvss4_score  # noqa: E402
 from render_report import render  # noqa: E402
 
 TODAY = date(2026, 1, 10)
@@ -139,6 +140,19 @@ class Records(unittest.TestCase):
         raised["project_criteria"] = "example criteria document"
         self.assertEqual(self.errors(), [])
 
+    def test_raised_baseline_needs_responsible_developer(self):
+        self.config["raised_baselines"] = [{"control_id": "SEC-001-006", "raised_to": "High", "reason": "x",
+                                            "approved_by": "Someone Else", "project_criteria": "example criteria document"}]
+        self.rejects("raised baseline must be approved by the responsible project developer")
+
+    def test_empty_authorized_paths(self):
+        self.config["authorized_paths"] = []
+        self.rejects("authorized_paths must not be empty")
+
+    def test_exception_finding_must_exist(self):
+        self.exc["finding_ids"] = ["FND-0009"]
+        self.rejects("FND-0009 is not in the report")
+
     # DEC-027: missing limits
     def test_pending_limit_is_not_compliant(self):
         c = next(c for c in self.report["controls"] if c["control_id"] == "SEC-001-009")
@@ -169,6 +183,19 @@ class Records(unittest.TestCase):
     def test_secret_in_report(self):
         self.urgent["evidence"] = ["AKIA" + "A" * 16]
         self.rejects("looks like a secret")
+
+    def test_more_secret_shapes_are_rejected(self):
+        samples = [
+            "github_pat_" + "A" * 22,
+            "xoxb-" + "1" * 12,
+            "AIza" + "A" * 35,
+            "SECRET_KEY=supersecret",
+        ]
+        for sample in samples:
+            with self.subTest(sample):
+                self.urgent["evidence"] = [sample]
+                self.rejects("looks like a secret")
+                self.urgent["evidence"] = ["A local test exceeded the approved limit by requesting new challenges."]
 
     def test_impossible_date(self):
         self.exc["review_on"] = "2026-02-31"
@@ -227,7 +254,11 @@ class Records(unittest.TestCase):
         good = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
         s = {"method": "CVSS:4.0", "vector": good, "likelihood": None, "impact": None, "score": 9.3, "label": "Critical", "rationale": "fixture"}
         self.urgent["severity"] = s
+        self.assertEqual(cvss4_score(good), 9.3)
         self.assertEqual(self.errors(), [])
+        s["score"], s["label"] = 1.0, "Low"
+        self.rejects("CVSS score does not match the vector")
+        s["score"], s["label"] = 9.3, "Critical"
         s["vector"] = "CVSS:3.1/AV:N"
         self.rejects("full CVSS v4.0 vector")
 
@@ -281,7 +312,7 @@ class Framework(unittest.TestCase):
         self.assertIn("easy_start", schema)
 
     def test_tools_have_no_network_or_process_access(self):
-        allowed = {"argparse", "json", "re", "sys", "datetime", "pathlib", "common"}
+        allowed = {"argparse", "json", "re", "sys", "datetime", "pathlib", "decimal", "common", "cvss4"}
         for path in (ROOT / "tools").glob("*.py"):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.Import):

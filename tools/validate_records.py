@@ -10,10 +10,19 @@ import sys
 from datetime import date, datetime
 
 from common import LEVELS, ROOT, check_schema, controls, cvss_label, load, matrix_label
+from cvss4 import score as cvss4_score
 
 SECRET = re.compile(
-    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{30,}"
-    r"|\beyJ[\w-]{10,}\.[\w-]{10,}\.|\bsk[-_][A-Za-z0-9_-]{20,}")
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    r"|\bAKIA[0-9A-Z]{16}\b"
+    r"|\bgh[pousr]_[A-Za-z0-9]{30,}"
+    r"|\bgithub_pat_[A-Za-z0-9_]{20,}"
+    r"|\bxox[baprs]-[A-Za-z0-9-]{10,}"
+    r"|\bAIza[0-9A-Za-z_-]{35}\b"
+    r"|\beyJ[\w-]{10,}\.[\w-]{10,}\."
+    r"|\bsk[-_][A-Za-z0-9_-]{20,}"
+    r"|\b(?:SECRET_KEY|API_KEY|PRIVATE_KEY|ACCESS_TOKEN|AUTH_TOKEN)\s*[:=]\s*['\"]?[^\s'\"]{8,}",
+    re.I)
 CVSS4 = re.compile(
     r"^CVSS:4\.0/AV:[NALP]/AC:[LH]/AT:[NP]/PR:[NLH]/UI:[NPA]/VC:[HLN]/VI:[HLN]/VA:[HLN]"
     r"/SC:[HLN]/SI:[HLN]/SA:[HLN](/[A-Z]{1,3}:[A-Za-z]+)*$")
@@ -55,6 +64,9 @@ def dates_ok(value, where="$"):
 
 def check_config(config, known):
     errors = duplicates(config["limits"], "limit_id")
+    if not config["authorized_paths"]:
+        errors.append("authorized_paths must not be empty")
+    dev = config["responsible_developer"]
     for lim in config["limits"]:
         name = f"{lim['limit_id']} ({lim['operation']})"
         if lim["control_id"] not in known:
@@ -77,6 +89,8 @@ def check_config(config, known):
             errors.append(f"raised baseline: unknown control {r['control_id']}")
         elif LEVELS.index(r["raised_to"]) <= LEVELS.index(known[r["control_id"]]["baseline"]):
             errors.append(f"{r['control_id']}: a project may raise a baseline, not keep or lower it")
+        if not (dev and same(r["approved_by"], dev)):
+            errors.append(f"{r['control_id']}: raised baseline must be approved by the responsible project developer")
     return errors
 
 
@@ -97,6 +111,14 @@ def check_severity(f):
             errors.append(f"{name}: CVSS severity must not use matrix values")
         if s["score"] is None or s["score"] > 10 or s["label"] != cvss_label(s["score"]):
             errors.append(f"{name}: CVSS score or label is wrong")
+        elif s["vector"] and CVSS4.match(s["vector"]):
+            try:
+                expected = cvss4_score(s["vector"])
+            except ValueError:
+                errors.append(f"{name}: needs a full CVSS v4.0 vector")
+            else:
+                if s["score"] != expected:
+                    errors.append(f"{name}: CVSS score does not match the vector")
     return errors
 
 
@@ -239,6 +261,9 @@ def check_report(report, config, approvals, exceptions, known):
     ids = {e["exception_id"]: e for e in exceptions}
     errors += [f"{i}: exception does not exist" for i in report["exception_ids"] if i not in ids]
     errors += [f"{i}: exception is not listed in the report" for i in ids if i not in report["exception_ids"]]
+    findings = {f["finding_id"] for f in report["findings"]}
+    for e in exceptions:
+        errors += [f"{e['exception_id']}: {fid} is not in the report" for fid in e["finding_ids"] if fid not in findings]
     status = {c["control_id"]: c["status"] for c in report["controls"]}
     for e in exceptions:
         if e["status"] in ("active", "expired") and status.get(e["control_id"]) == "compliant":

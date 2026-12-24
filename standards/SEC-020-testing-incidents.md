@@ -1,6 +1,6 @@
 # SEC-020 — Security Testing & Incident Response / آزمایش امنیتی و پاسخ به رویداد
 
-**Version / نسخه:** 0.8.0-draft · **Status / وضعیت:** draft, baselines approved / پیش‌نویس، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.2-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

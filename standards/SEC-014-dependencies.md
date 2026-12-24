@@ -1,6 +1,6 @@
 # SEC-014 — Dependencies & Supply Chain Security / امنیت وابستگی‌ها و زنجیرهٔ تأمین
 
-**Version / نسخه:** 0.8.0-draft · **Status / وضعیت:** draft, baselines approved / پیش‌نویس، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.2-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

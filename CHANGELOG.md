@@ -1,5 +1,39 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.2-draft — 2026-12-24
+
+**English**
+
+- All 21 modules, SEC-001 to SEC-021, are approved. Control baselines were already approved.
+- This is still not a formal release. The version stays a draft until the remaining release checks are done.
+
+**دری**
+
+- هر ۲۱ معیار، SEC-001 تا SEC-021، تأیید شدند. سطح پایهٔ کنترول‌ها از پیش تأیید شده بود.
+- این هنوز نشر رسمی نیست. نسخه تا انجام بررسی‌های باقی‌ماندهٔ نشر پیش‌نویس می‌ماند.
+
+## 0.9.1-draft — 2026-12-24
+
+**English**
+
+- Standard file versions now match `VERSION`.
+- `planning/Agent.md` is marked historical. Live rules stay in `AGENTS.md`. Do not copy `planning/` into a project.
+- The record validator calculates the CVSS v4.0 score from the vector and rejects a mismatch.
+- Secret detection now also looks for GitHub fine-grained tokens, Slack tokens, Google API keys and `SECRET_KEY=` style values.
+- Raised baselines must be approved by the responsible project developer. Exception finding IDs must exist in the report. A used project config cannot have an empty `authorized_paths` list.
+- Added a copyright notice. This is still not a formal release.
+- Easy-start scenarios AS-09 and AS-10 were run once with Cursor and passed. AS-01 to AS-08 were not repeated after the rule change.
+
+**دری**
+
+- نسخهٔ فایل‌های معیار اکنون با `VERSION` یکی است.
+- فایل `planning/Agent.md` تاریخی علامت خورده است. قوانین زنده در `AGENTS.md` می‌مانند. پوشهٔ `planning/` را در پروژه کاپی نکنید.
+- ابزار بررسی ثبت‌ها نمرهٔ CVSS v4.0 را از روی بردار حساب می‌کند و ناسازگاری را رد می‌کند.
+- تشخیص راز اکنون توکن ریزدانهٔ GitHub، توکن Slack، کلید API گوگل و مقدارهایی مانند `SECRET_KEY=` را هم می‌بیند.
+- سطح پایهٔ بالابرده باید توسط توسعه‌دهندهٔ مسئول پروژه تأیید شود. شناسهٔ یافته در استثنا باید در گزارش باشد. تنظیمات استفاده‌شدهٔ پروژه نمی‌تواند فهرست خالی `authorized_paths` داشته باشد.
+- یادداشت حق نشر اضافه شد. این هنوز نشر رسمی نیست.
+- سناریوهای آغاز آسان AS-09 و AS-10 یک بار با Cursor اجرا و موفق شدند. AS-01 تا AS-08 پس از تغییر قانون تکرار نشدند.
+
 ## 0.9.0-draft — 2026-12-24
 
 **English**

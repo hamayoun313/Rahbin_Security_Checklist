@@ -1,6 +1,6 @@
 # SEC-002 — Authentication & Password Security / احراز هویت و امنیت رمز
 
-**Version / نسخه:** 0.8.1-draft · **Status / وضعیت:** draft, baselines approved / پیش‌نویس، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.2-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

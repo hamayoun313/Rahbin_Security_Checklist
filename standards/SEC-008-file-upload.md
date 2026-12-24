@@ -1,6 +1,6 @@
 # SEC-008 — File Upload & Storage Security / امنیت بارگذاری و ذخیرهٔ فایل
 
-**Version / نسخه:** 0.7.0-draft · **Status / وضعیت:** draft, baselines approved / پیش‌نویس، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.2-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 
