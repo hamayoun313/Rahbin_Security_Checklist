@@ -14,7 +14,7 @@
 Only the CTO approves a release and the control baselines. Before release:
 
 - every module in the release is written, and every baseline is approved;
-- a fluent Dari reader has compared both languages;
+- a fluent Dari reader has compared both languages, and the result is recorded in [release checks](../references/release-checks.md);
 - every source in the [source map](../references/source-map.md) has been checked, with version and date;
 - the agent scenarios in [tests](../tests/agent-scenarios.md) have been run and recorded;
 - the company, owner and repository placeholders are replaced;
@@ -34,7 +34,7 @@ Only the CTO approves a release and the control baselines. Before release:
 تنها CTO نشر نسخه و سطح پایهٔ کنترول‌ها را تأیید می‌کند. پیش از نشر:
 
 - همهٔ معیارهای آن نسخه نوشته و همهٔ سطوح پایه تأیید شده باشند؛
-- یک خوانندهٔ مسلط به دری هر دو زبان را مقایسه کرده باشد؛
+- یک خوانندهٔ مسلط به دری هر دو زبان را مقایسه کرده باشد و نتیجه در [بررسی‌های نشر](../references/release-checks.md) ثبت شده باشد؛
 - همهٔ منابع [نقشهٔ منابع](../references/source-map.md) با نسخه و تاریخ بررسی شده باشند؛
 - سناریوهای ایجنت در [آزمایش‌ها](../tests/agent-scenarios.md) اجرا و ثبت شده باشند؛
 - نام شرکت، مالک و مخزن جایگزین شده باشند؛
