@@ -12,7 +12,7 @@
 - **What was recorded:** The responsible project developer asked in this session to mark the Dari comparison done. A fluent Dari reader compared the English and Dari texts.
 - **Reviewer name:** not given.
 - **Limit:** This record follows that instruction. It does not name the reader, and it does not list each file that was compared.
-- **Later text:** The group-approval wording added in 0.9.3-draft, and the topic, phase and side-effect wording added in 0.9.4-draft, were not compared by a fluent Dari reader.
+- **Later text:** The group-approval wording added in 0.9.3-draft, the topic, phase and side-effect wording added in 0.9.4-draft, and the attack-alert and trap wording added in 0.9.5-draft, were not compared by a fluent Dari reader.
 
 **دری**
 
@@ -20,7 +20,23 @@
 - **آنچه ثبت شد:** توسعه‌دهندهٔ مسئول پروژه در این گفتگو خواست مقایسهٔ دری انجام‌شده علامت بخورد. یک خوانندهٔ مسلط به دری متن انگلیسی و دری را مقایسه کرده است.
 - **نام خواننده:** داده نشده است.
 - **حد این ثبت:** این ثبت همان دستور را دنبال می‌کند. نام خواننده را نمی‌نویسد و فهرست هر فایل مقایسه‌شده را ندارد.
-- **متن بعدی:** متن تأیید گروه که در 0.9.3-draft افزوده شد، و متن موضوع، مرحله و اثر جانبی که در 0.9.4-draft افزوده شد، توسط خوانندهٔ مسلط به دری مقایسه نشده است.
+- **متن بعدی:** متن تأیید گروه که در 0.9.3-draft افزوده شد، متن موضوع، مرحله و اثر جانبی که در 0.9.4-draft افزوده شد، و متن هشدار حمله و تله که در 0.9.5-draft افزوده شد، توسط خوانندهٔ مسلط به دری مقایسه نشده است.
+
+## Baseline approval / تأیید سطح پایه
+
+**English**
+
+- **Recorded:** 2026-12-24, framework 0.9.5-draft.
+- **What was approved:** The person in this session said "iam the CTO and i approve". This was recorded as approval of the High baselines for SEC-016-010 and SEC-016-011.
+- **Name:** not given.
+- **Limit:** This is not a formal release. The version stays a draft.
+
+**دری**
+
+- **ثبت:** 2026-12-24، چارچوب 0.9.5-draft.
+- **آنچه تأیید شد:** شخص حاضر در این گفتگو گفت «iam the CTO and i approve». این به‌عنوان تأیید سطح پایهٔ High برای SEC-016-010 و SEC-016-011 ثبت شد.
+- **نام:** داده نشده است.
+- **حد این ثبت:** این نشر رسمی نیست. نسخه پیش‌نویس می‌ماند.
 
 ## Source map / نقشهٔ منابع
 

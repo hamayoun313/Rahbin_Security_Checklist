@@ -1,5 +1,5 @@
 {
-  "version": "0.9.4-draft",
+  "version": "0.9.5-draft",
   "modules": [
     {
       "id": "SEC-001",
@@ -1084,6 +1084,18 @@
         {
           "id": "SEC-016-009",
           "baseline": "Medium",
+          "baseline_status": "approved",
+          "status": "current"
+        },
+        {
+          "id": "SEC-016-010",
+          "baseline": "High",
+          "baseline_status": "approved",
+          "status": "current"
+        },
+        {
+          "id": "SEC-016-011",
+          "baseline": "High",
           "baseline_status": "approved",
           "status": "current"
         }

@@ -1,5 +1,21 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.5-draft — 2026-12-24
+
+**English**
+
+- Added SEC-016-010: an approved attack sign must show an alert on the administrator view. If the project has an admin panel, that panel is the view unless the developer names another approved view.
+- Added SEC-016-011: approved attack traps must record only approved evidence, raise the administrator alert, and must not attack back or collect secrets.
+- The person in this session said they are the CTO and approved the High baselines for SEC-016-010 and SEC-016-011. Missing alert times, trap lists and retention periods are asked for and never invented.
+- This is still not a formal release.
+
+**دری**
+
+- SEC-016-010 افزوده شد: نشانهٔ تأییدشدهٔ حمله باید هشدار را در صفحهٔ مدیر نشان دهد. اگر پروژه پنل مدیر دارد، همان پنل صفحه است، مگر اینکه توسعه‌دهنده صفحهٔ تأییدشدهٔ دیگری را نام ببرد.
+- SEC-016-011 افزوده شد: تلهٔ تأییدشدهٔ حمله باید تنها شواهد تأییدشده را ثبت کند، هشدار مدیر را بسازد، و نباید حملهٔ متقابل کند یا راز جمع کند.
+- شخص حاضر در این گفتگو گفت CTO است و سطح پایهٔ High برای SEC-016-010 و SEC-016-011 را تأیید کرد. زمان هشدار، فهرست تله و مدت نگهداری نامعلوم پرسیده می‌شود و هرگز از خود ساخته نمی‌شود.
+- این هنوز نشر رسمی نیست.
+
 ## 0.9.4-draft — 2026-12-24
 
 **English**

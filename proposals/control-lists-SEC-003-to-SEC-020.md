@@ -228,6 +228,8 @@ Where two modules touch the same subject, one owns the rule and the other links 
 | SEC-016-007 | Alert flooding control / کنترول انبوه هشدارها | Medium / متوسط | — |
 | SEC-016-008 | Logging and alerting failure / خرابی لاگ و هشدار | Medium / متوسط | — |
 | SEC-016-009 | Detection testing / آزمایش تشخیص | Medium / متوسط | — |
+| SEC-016-010 | Attack alerts on the administrator view / هشدار حمله در صفحهٔ مدیر | High / زیاد | — |
+| SEC-016-011 | Attack traps and approved evidence / تلهٔ حمله و شواهد تأییدشده | High / زیاد | — |
 
 ## SEC-017 — Backup & Disaster Recovery / نسخهٔ پشتیبان و بازیابی
 

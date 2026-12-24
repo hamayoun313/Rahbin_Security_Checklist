@@ -1,6 +1,6 @@
 # SEC-017 — Backup & Disaster Recovery / نسخهٔ پشتیبان و بازیابی
 
-**Version / نسخه:** 0.9.4-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.5-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

@@ -7,7 +7,7 @@ This report covers only the controls listed below. It is not a certification. / 
 | Field / مورد | Value / مقدار |
 |---|---|
 | Project / پروژه | example-shop |
-| Framework version / نسخهٔ چارچوب | 0.9.4-draft |
+| Framework version / نسخهٔ چارچوب | 0.9.5-draft |
 | Audit status / وضعیت بررسی | complete / تکمیل |
 | Trigger / دلیل آغاز | entry_prompt (Dev Example) |
 | Branch and commit / برنچ و کامیت | develop @ example-commit |
@@ -187,6 +187,8 @@ This report covers only the controls listed below. It is not a certification. / 
 | SEC-016-007 | compliant / مطابق | src/events: repeated alerts grouped; new serious event still sent |
 | SEC-016-008 | compliant / مطابق | src/events: stopped collector raised a separate warning |
 | SEC-016-009 | compliant / مطابق | example detection test dated 2026-01-05 |
+| SEC-016-010 | unable_to_verify / قابل تأیید نیست | example project has no approved administrator alert view |
+| SEC-016-011 | unable_to_verify / قابل تأیید نیست | example project has no approved trap list |
 | SEC-017-001 | compliant / مطابق | example recovery plan lists parts, RPO, RTO and order |
 | SEC-017-002 | unable_to_verify / قابل تأیید نیست | Backup jobs and copies are outside the authorized scope, and no evidence was supplied. |
 | SEC-017-003 | unable_to_verify / قابل تأیید نیست | Backup jobs and copies are outside the authorized scope, and no evidence was supplied. |

@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "report_id": "example-report-1",
-  "framework_version": "0.9.4-draft",
+  "framework_version": "0.9.5-draft",
   "project_id": "example-shop",
   "audit_trigger": "entry_prompt",
   "triggered_by": "Dev Example",
@@ -1201,6 +1201,18 @@
       "evidence": [
         "example detection test dated 2026-01-05"
       ]
+    },
+    {
+      "control_id": "SEC-016-010",
+      "status": "unable_to_verify",
+      "reason": "example project has no approved administrator alert view",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-016-011",
+      "status": "unable_to_verify",
+      "reason": "example project has no approved trap list",
+      "evidence": []
     },
     {
       "control_id": "SEC-017-001",
