@@ -1,6 +1,6 @@
 # SEC-003 — Authorization & Access Control / صلاحیت‌ها و کنترول دسترسی
 
-**Version / نسخه:** 0.9.5-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.6-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 

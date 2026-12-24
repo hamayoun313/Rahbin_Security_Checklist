@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "report_id": "example-report-1",
-  "framework_version": "0.9.5-draft",
+  "framework_version": "0.9.6-draft",
   "project_id": "example-shop",
   "audit_trigger": "entry_prompt",
   "triggered_by": "Dev Example",
@@ -1205,13 +1205,13 @@
     {
       "control_id": "SEC-016-010",
       "status": "unable_to_verify",
-      "reason": "example project has no approved administrator alert view",
+      "reason": "example project has no approved admin panel alert view",
       "evidence": []
     },
     {
       "control_id": "SEC-016-011",
       "status": "unable_to_verify",
-      "reason": "example project has no approved trap list",
+      "reason": "example project has no approved honeypot list",
       "evidence": []
     },
     {

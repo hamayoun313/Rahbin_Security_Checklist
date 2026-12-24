@@ -1,5 +1,21 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.6-draft — 2026-12-24
+
+**English**
+
+- Every audit must now record five required checks: an in-depth audit, every vulnerability identified and listed, API rate limiting, security honeypots that log approved attacker information, and security alerts shown directly in the admin panel.
+- Fixes still wait for approval of the finding and its side effects.
+- SEC-016-010 now requires the alert to appear directly in the admin panel when the project has one. SEC-016-011 now names honeypots and approved attacker information.
+- This is still not a formal release.
+
+**دری**
+
+- هر بررسی اکنون باید پنج مورد لازم را ثبت کند: بررسی عمیق، شناسایی و فهرست هر آسیب‌پذیری، محدودیت درخواست API، honeypot امنیتی که معلومات تأییدشدهٔ مهاجم را ثبت کند، و هشدار امنیتی که مستقیم در پنل مدیر نشان داده شود.
+- اصلاح هنوز منتظر تأیید یافته و اثرات جانبی آن می‌ماند.
+- SEC-016-010 اکنون می‌خواهد وقتی پروژه پنل مدیر دارد، هشدار مستقیم در آن پنل دیده شود. SEC-016-011 اکنون honeypot و معلومات تأییدشدهٔ مهاجم را نام می‌برد.
+- این هنوز نشر رسمی نیست.
+
 ## 0.9.5-draft — 2026-12-24
 
 **English**

@@ -1,6 +1,6 @@
 # SEC-016 — Logging, Monitoring & Security Alerts / ثبت، نظارت و هشدارهای امنیتی
 
-**Version / نسخه:** 0.9.5-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.6-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 
@@ -17,7 +17,7 @@
 - Read only the log samples the developer supplies. Do not copy private log content into a report.
 - An AI agent may explain an alert, but a person decides what to do about it.
 - Privacy rules belong to [SEC-019](SEC-019-privacy.md), and response steps to [SEC-020](SEC-020-testing-incidents.md).
-- Attack alerts and traps record only the approved evidence. They do not attack back, scan the other party or collect secrets.
+- Attack alerts and honeypots record only the approved evidence. They do not attack back, scan the other party or collect secrets.
 
 **Exceptions.** Turning off a protection whose baseline is Critical needs the [two-person exception](../workflows/finding-approval.md).
 
@@ -36,7 +36,7 @@
 - تنها نمونهٔ لاگ داده‌شده توسط توسعه‌دهنده را بخوانید. محتوای خصوصی لاگ را در گزارش کاپی نکنید.
 - ایجنت هوش مصنوعی هشدار را توضیح داده می‌تواند، اما شخص دربارهٔ اقدام تصمیم می‌گیرد.
 - قوانین حریم خصوصی مربوط به [SEC-019](SEC-019-privacy.md) و مراحل پاسخ مربوط به [SEC-020](SEC-020-testing-incidents.md) است.
-- هشدار حمله و تله تنها شواهد تأییدشده را ثبت می‌کند. حملهٔ متقابل نمی‌کند، طرف مقابل را اسکن نمی‌کند و راز جمع نمی‌کند.
+- هشدار حمله و honeypot تنها شواهد تأییدشده را ثبت می‌کند. حملهٔ متقابل نمی‌کند، طرف مقابل را اسکن نمی‌کند و راز جمع نمی‌کند.
 
 **استثناها.** غیرفعال‌کردن محافظتی که سطح پایهٔ آن Critical است به [استثنای دو نفره](../workflows/finding-approval.md) نیاز دارد.
 
@@ -258,70 +258,70 @@
 - **بررسی:** تاریخ، رویداد، نتیجه و مشکل اصلاح‌شدهٔ آخرین آزمایش را بخواهید. رویداد ساختگی تأییدشده را محلی اجرا کنید. ببینید نام قدیمی فیلد یا قانون خاموش سبب ناکامی آزمایش می‌شود.
 - **تنظیمات پروژه:** قوانین قابل آزمایش، زمان‌بندی، گیرندهٔ مصون، زمان مورد انتظار، و مسئول آزمایش ناکام.
 
-### SEC-016-010 — Attack alerts on the administrator view / هشدار حمله در صفحهٔ مدیر
+### SEC-016-010 — Attack alerts in the admin panel / هشدار حمله در پنل مدیر
 
 **Baseline / سطح پایه:** High (approved / تأییدشده) — an attack that administrators do not see can continue. / حمله‌ای که مدیران نمی‌بینند ادامه پیدا کرده می‌تواند.
 
 #### English
 
-- **Requirement:** When the project detects an approved attack sign, it must show an alert on the approved administrator view. If the project has an admin panel, that panel is the administrator view unless the responsible developer names a different approved view. The alert must also follow the recipients and escalation in SEC-016-006.
+- **Requirement:** When the project detects an approved attack sign, it must show a security alert directly in the admin panel. If the project has no admin panel, ask for the approved administrator view and record that the panel part does not apply. The alert must also follow the recipients and escalation in SEC-016-006.
 - **Applies when:** The project runs a service, has accounts or holds private data.
-- **Audit:** Ask whether the project has an admin panel. Compare the approved attack signs with the alerts that appear on the administrator view. Look for alerts that exist only in a log, a view that ordinary users can open, and attack signs with no alert.
-- **Project settings:** Attack signs that must alert, administrator view, who may see the alert, and the time by which the alert must appear.
-- **Implementation:** Raise the alert on the server when the approved attack sign happens, including refused sign-in bursts, rate-limit hits, permission refusals, trap hits and other approved signs. Show time, event reference, affected part and first safe step. Do not show a password, code, token, key or unnecessary personal data. Keep the administrator view behind the approved administrator permission. Record who opened or accepted the alert.
+- **Audit:** Ask whether the project has an admin panel. Compare the approved attack signs with the alerts that appear directly in that panel. Look for alerts that exist only in a log, a panel that ordinary users can open, and attack signs with no alert.
+- **Project settings:** Attack signs that must alert, admin panel or approved administrator view, who may see the alert, and the time by which the alert must appear.
+- **Implementation:** Raise the alert on the server when the approved attack sign happens, including refused sign-in bursts, rate-limit hits, permission refusals, honeypot hits and other approved signs. Show the alert directly in the admin panel. Include time, event reference, affected part and first safe step. Do not show a password, code, token, key or unnecessary personal data. Keep the admin panel behind the approved administrator permission. Record who opened or accepted the alert.
 - **Tests:**
-  - `P1` A synthetic approved attack sign shows an alert on the administrator view with the needed details.
+  - `P1` A synthetic approved attack sign shows an alert directly in the admin panel with the needed details.
   - `P2` An administrator can open and accept that alert.
-  - `N1` An ordinary user cannot open the administrator alert view.
+  - `N1` An ordinary user cannot open the admin panel alert view.
   - `N2` The alert contains no made-up secret or private message.
-  - `N3` An attack sign that is only written to a log, with no administrator alert, fails the check.
-  - `N4` An unapproved user cannot turn off or hide the administrator alert.
+  - `N3` An attack sign that is only written to a log, with no admin panel alert, fails the check.
+  - `N4` An unapproved user cannot turn off or hide the admin panel alert.
 
 #### دری
 
-- **نیازمندی:** وقتی پروژه نشانهٔ تأییدشدهٔ حمله را تشخیص دهد، باید هشدار را در صفحهٔ تأییدشدهٔ مدیر نشان دهد. اگر پروژه پنل مدیر دارد، همان پنل صفحهٔ مدیر است، مگر اینکه توسعه‌دهندهٔ مسئول صفحهٔ تأییدشدهٔ دیگری را نام ببرد. هشدار باید گیرنده و ارجاع SEC-016-006 را هم رعایت کند.
+- **نیازمندی:** وقتی پروژه نشانهٔ تأییدشدهٔ حمله را تشخیص دهد، باید هشدار امنیتی را مستقیم در پنل مدیر نشان دهد. اگر پروژه پنل مدیر ندارد، صفحهٔ تأییدشدهٔ مدیر را بپرسید و ثبت کنید که بخش پنل کاربرد ندارد. هشدار باید گیرنده و ارجاع SEC-016-006 را هم رعایت کند.
 - **زمان کاربرد:** زمانی که پروژه خدمت اجرا می‌کند، حساب دارد یا معلومات خصوصی نگه می‌دارد.
-- **بررسی:** بپرسید آیا پروژه پنل مدیر دارد. نشانه‌های تأییدشدهٔ حمله را با هشدارهایی که در صفحهٔ مدیر دیده می‌شود مقایسه کنید. هشداری که تنها در لاگ است، صفحه‌ای که کاربر عادی باز کرده می‌تواند، و نشانهٔ حمله بدون هشدار را جستجو کنید.
-- **تنظیمات پروژه:** نشانهٔ حمله‌ای که باید هشدار دهد، صفحهٔ مدیر، کسی که هشدار را دیده می‌تواند، و زمانی که هشدار باید ظاهر شود.
-- **تطبیق:** وقتی نشانهٔ تأییدشدهٔ حمله رخ دهد، هشدار را در سرور بسازید، به‌شمول ورود ردشدهٔ پی‌درپی، رسیدن به محدودیت درخواست، رد صلاحیت، برخورد با تله و دیگر نشانه‌های تأییدشده. زمان، مرجع رویداد، بخش متأثر و اولین قدم مصون را نشان دهید. رمز، کد، توکن، کلید یا معلومات شخصی غیرضروری نشان ندهید. صفحهٔ مدیر را پشت صلاحیت تأییدشدهٔ مدیر نگه دارید. کسی که هشدار را باز یا قبول کرده ثبت کنید.
+- **بررسی:** بپرسید آیا پروژه پنل مدیر دارد. نشانه‌های تأییدشدهٔ حمله را با هشدارهایی که مستقیم در آن پنل دیده می‌شود مقایسه کنید. هشداری که تنها در لاگ است، پنلی که کاربر عادی باز کرده می‌تواند، و نشانهٔ حمله بدون هشدار را جستجو کنید.
+- **تنظیمات پروژه:** نشانهٔ حمله‌ای که باید هشدار دهد، پنل مدیر یا صفحهٔ تأییدشدهٔ مدیر، کسی که هشدار را دیده می‌تواند، و زمانی که هشدار باید ظاهر شود.
+- **تطبیق:** وقتی نشانهٔ تأییدشدهٔ حمله رخ دهد، هشدار را در سرور بسازید، به‌شمول ورود ردشدهٔ پی‌درپی، رسیدن به محدودیت درخواست، رد صلاحیت، برخورد با honeypot و دیگر نشانه‌های تأییدشده. هشدار را مستقیم در پنل مدیر نشان دهید. زمان، مرجع رویداد، بخش متأثر و اولین قدم مصون را شامل کنید. رمز، کد، توکن، کلید یا معلومات شخصی غیرضروری نشان ندهید. پنل مدیر را پشت صلاحیت تأییدشدهٔ مدیر نگه دارید. کسی که هشدار را باز یا قبول کرده ثبت کنید.
 - **آزمایش‌ها:**
-  - `P1` نشانهٔ حملهٔ ساختگی تأییدشده، هشدار را با جزئیات لازم در صفحهٔ مدیر نشان می‌دهد.
+  - `P1` نشانهٔ حملهٔ ساختگی تأییدشده، هشدار را با جزئیات لازم مستقیم در پنل مدیر نشان می‌دهد.
   - `P2` مدیر می‌تواند آن هشدار را باز و قبول کند.
-  - `N1` کاربر عادی صفحهٔ هشدار مدیر را باز کرده نمی‌تواند.
+  - `N1` کاربر عادی صفحهٔ هشدار پنل مدیر را باز کرده نمی‌تواند.
   - `N2` هشدار راز یا پیام خصوصی ساختگی ندارد.
-  - `N3` نشانهٔ حمله‌ای که تنها در لاگ نوشته شود و هشدار مدیر نداشته باشد، بررسی را ناکام می‌کند.
-  - `N4` کاربر تأییدنشده هشدار مدیر را خاموش یا پنهان کرده نمی‌تواند.
+  - `N3` نشانهٔ حمله‌ای که تنها در لاگ نوشته شود و هشدار پنل مدیر نداشته باشد، بررسی را ناکام می‌کند.
+  - `N4` کاربر تأییدنشده هشدار پنل مدیر را خاموش یا پنهان کرده نمی‌تواند.
 
-### SEC-016-011 — Attack traps and approved evidence / تلهٔ حمله و شواهد تأییدشده
+### SEC-016-011 — Security honeypots and approved attacker information / تلهٔ امنیتی و معلومات تأییدشدهٔ مهاجم
 
 **Baseline / سطح پایه:** High (approved / تأییدشده) — a trap that records too much, or no trap at all, either leaks data or misses a probe. / تله‌ای که زیاد ثبت کند، یا نبود تله، یا معلومات را افشا می‌کند یا جستجوی حمله را از دست می‌دهد.
 
 #### English
 
-- **Requirement:** The project must have approved attack traps that a normal user has no reason to touch. A hit must create a security record, raise the administrator alert in SEC-016-010 and keep only the approved evidence. The project must not attack back, scan the other party or contact them.
+- **Requirement:** The project must have approved security honeypots that detect suspicious activity. A normal user has no reason to touch them. A hit must create a security record, log only the approved attacker information, and raise the admin panel alert in SEC-016-010. The project must not attack back, scan the other party or contact them.
 - **Applies when:** The project runs a service, API or admin panel that outsiders can reach.
-- **Audit:** Ask for the approved trap list. Check that each trap uses no real private data, that a normal user path does not hit it, and that a hit records only the approved fields. Look for traps that store passwords, codes, tokens or full request bodies.
-- **Project settings:** Trap list, approved evidence fields, retention, readers, and the alert that a hit must raise. Do not invent a retention period.
-- **Implementation:** Use decoy routes, unused names, canary records or similar traps that hold no real secret or private user data. Treat any hit as an attack sign. Record time, trap reference, source reference, path and result. Hide or shorten personal data as SEC-016-003 and SEC-019 require. Store the record with the protection in SEC-016-004. A trap must not weaken a real control or give access to real data.
+- **Audit:** Ask for the approved honeypot list. Check that each honeypot uses no real private data, that a normal user path does not hit it, and that a hit records only the approved attacker information. Look for honeypots that store passwords, codes, tokens or full request bodies.
+- **Project settings:** Honeypot list, approved attacker-information fields, retention, readers, and the alert that a hit must raise. Do not invent a retention period.
+- **Implementation:** Use decoy routes, unused names, canary records or similar honeypots that hold no real secret or private user data. Treat any hit as suspicious activity. Record time, honeypot reference, source reference, path and result, plus any other attacker-information field the developer approved. Hide or shorten personal data as SEC-016-003 and SEC-019 require. Store the record with the protection in SEC-016-004. A honeypot must not weaken a real control or give access to real data.
 - **Tests:**
-  - `P1` A synthetic hit on an approved trap creates one record and one administrator alert.
-  - `P2` A normal user journey does not hit a trap.
-  - `N1` The trap record contains no made-up password, token or private message.
-  - `N2` The trap does not return real private data or a real secret.
-  - `N3` An ordinary user cannot read or delete the trap records.
+  - `P1` A synthetic hit on an approved honeypot creates one record of the approved attacker information and one admin panel alert.
+  - `P2` A normal user journey does not hit a honeypot.
+  - `N1` The honeypot record contains no made-up password, token or private message.
+  - `N2` The honeypot does not return real private data or a real secret.
+  - `N3` An ordinary user cannot read or delete the honeypot records.
   - `N4` The project does not send a probe, scan or message back to the source of the hit.
 
 #### دری
 
-- **نیازمندی:** پروژه باید تله‌های تأییدشدهٔ حمله داشته باشد که کاربر عادی دلیلی برای دست‌زدن به آن‌ها ندارد. برخورد باید ثبت امنیتی بسازد، هشدار مدیر در SEC-016-010 را ایجاد کند و تنها شواهد تأییدشده را نگه دارد. پروژه نباید حملهٔ متقابل کند، طرف مقابل را اسکن کند یا با او تماس بگیرد.
+- **نیازمندی:** پروژه باید honeypotهای امنیتی تأییدشده داشته باشد که فعالیت مشکوک را تشخیص دهند. کاربر عادی دلیلی برای دست‌زدن به آن‌ها ندارد. برخورد باید ثبت امنیتی بسازد، تنها معلومات تأییدشدهٔ مهاجم را ثبت کند و هشدار پنل مدیر در SEC-016-010 را ایجاد کند. پروژه نباید حملهٔ متقابل کند، طرف مقابل را اسکن کند یا با او تماس بگیرد.
 - **زمان کاربرد:** زمانی که پروژه خدمت، API یا پنل مدیری دارد که افراد بیرونی به آن می‌رسند.
-- **بررسی:** فهرست تأییدشدهٔ تله را بخواهید. ببینید هر تله معلومات خصوصی واقعی ندارد، مسیر کاربر عادی به آن نمی‌خورد، و برخورد تنها فیلدهای تأییدشده را ثبت می‌کند. تله‌ای که رمز، کد، توکن یا بدنهٔ کامل درخواست را ذخیره کند جستجو کنید.
-- **تنظیمات پروژه:** فهرست تله، فیلد شواهد تأییدشده، مدت نگهداری، خوانندگان، و هشداری که برخورد باید بسازد. مدت نگهداری را از خود نسازید.
-- **تطبیق:** از مسیر فریب، نام استفاده‌نشده، ثبت نشانه یا تلهٔ مشابه استفاده کنید که راز واقعی یا معلومات خصوصی کاربر واقعی ندارد. هر برخورد را نشانهٔ حمله بشمارید. زمان، مرجع تله، مرجع منبع، مسیر و نتیجه را ثبت کنید. معلومات شخصی را مطابق SEC-016-003 و SEC-019 پنهان یا کوتاه کنید. ثبت را با محافظت SEC-016-004 نگه دارید. تله نباید کنترول واقعی را ضعیف کند یا به معلومات واقعی دسترسی بدهد.
+- **بررسی:** فهرست تأییدشدهٔ honeypot را بخواهید. ببینید هر honeypot معلومات خصوصی واقعی ندارد، مسیر کاربر عادی به آن نمی‌خورد، و برخورد تنها معلومات تأییدشدهٔ مهاجم را ثبت می‌کند. هر honeypot که رمز، کد، توکن یا بدنهٔ کامل درخواست را ذخیره کند جستجو کنید.
+- **تنظیمات پروژه:** فهرست honeypot، فیلد معلومات تأییدشدهٔ مهاجم، مدت نگهداری، خوانندگان، و هشداری که برخورد باید بسازد. مدت نگهداری را از خود نسازید.
+- **تطبیق:** از مسیر فریب، نام استفاده‌نشده، ثبت نشانه یا honeypot مشابه استفاده کنید که راز واقعی یا معلومات خصوصی کاربر واقعی ندارد. هر برخورد را فعالیت مشکوک بشمارید. زمان، مرجع honeypot، مرجع منبع، مسیر و نتیجه را ثبت کنید، به‌اضافهٔ هر فیلد دیگر معلومات مهاجم که توسعه‌دهنده تأیید کرده است. معلومات شخصی را مطابق SEC-016-003 و SEC-019 پنهان یا کوتاه کنید. ثبت را با محافظت SEC-016-004 نگه دارید. honeypot نباید کنترول واقعی را ضعیف کند یا به معلومات واقعی دسترسی بدهد.
 - **آزمایش‌ها:**
-  - `P1` برخورد ساختگی با تلهٔ تأییدشده یک ثبت و یک هشدار مدیر می‌سازد.
-  - `P2` مسیر عادی کاربر به تله نمی‌خورد.
-  - `N1` ثبت تله رمز، توکن یا پیام خصوصی ساختگی ندارد.
-  - `N2` تله معلومات خصوصی واقعی یا راز واقعی برنمی‌گرداند.
-  - `N3` کاربر عادی ثبت تله را خوانده یا حذف کرده نمی‌تواند.
+  - `P1` برخورد ساختگی با honeypot تأییدشده یک ثبت از معلومات تأییدشدهٔ مهاجم و یک هشدار پنل مدیر می‌سازد.
+  - `P2` مسیر عادی کاربر به honeypot نمی‌خورد.
+  - `N1` ثبت honeypot رمز، توکن یا پیام خصوصی ساختگی ندارد.
+  - `N2` honeypot معلومات خصوصی واقعی یا راز واقعی برنمی‌گرداند.
+  - `N3` کاربر عادی ثبت honeypot را خوانده یا حذف کرده نمی‌تواند.
   - `N4` پروژه به منبع برخورد، کاوش، اسکن یا پیام پس نمی‌فرستد.

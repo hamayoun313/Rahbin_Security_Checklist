@@ -9,7 +9,7 @@ The easy path needs no filled form.
 3. Say: `review the repo`
 4. When the agent asks `Should I start?`, say: `yes go ahead`
 
-The agent then audits the current repository, asks for any missing limit, and does not change code until the findings and their side effects are approved. After the audit it lists the findings as Urgent, Fix next, Needs a value, and Later. Each line shows the ID and the topic. It says which phase is next. You can say `Start with Urgent. Go ahead.`, or name one topic, then confirm the findings it repeats. After a phase, it recommends the next one. You can say `Ok, yes, go ahead with the next one.` Before a fix, it explains the side effects and asks for your approval.
+The agent then performs an in-depth audit of the current repository. It identifies and lists every vulnerability, and checks API rate limiting, security honeypots and admin panel alerts. It asks for any missing limit, and does not change code until the findings and their side effects are approved. After the audit it lists the findings as Urgent, Fix next, Needs a value, and Later. Each line shows the ID and the topic. It says which phase is next. You can say `Start with Urgent. Go ahead.`, or name one topic, then confirm the findings it repeats. After a phase, it recommends the next one. You can say `Ok, yes, go ahead with the next one.` Before a fix, it explains the side effects and asks for your approval.
 
 Optional later steps, if the project wants a stored config:
 
@@ -35,7 +35,7 @@ python3 tools/validate_records.py --config CONFIG.json --report REPORT.json --ap
 3. بگویید: `مخزن را بررسی کن`
 4. وقتی ایجنت پرسید `آیا شروع کنم؟`، بگویید: `بله، ادامه بده`
 
-سپس ایجنت مخزن فعلی را بررسی می‌کند، هر محدودیت نامعلوم را می‌پرسد و تا تأیید یافته‌ها و اثرات جانبی آن‌ها کد را تغییر نمی‌دهد. پس از بررسی، یافته‌ها را به شکل عاجل، اصلاح بعدی، نیاز به مقدار و بعداً فهرست می‌کند. هر سطر شناسه و موضوع را نشان می‌دهد. می‌گوید مرحلهٔ بعدی چیست. می‌توانید بگویید `از عاجل آغاز کن. ادامه بده.` یا یک موضوع را نام ببرید و سپس یافته‌هایی را که تکرار می‌کند تأیید کنید. پس از یک مرحله، مرحلهٔ بعدی را پیشنهاد می‌کند. می‌توانید بگویید `باشه، بله، با بعدی ادامه بده.` پیش از اصلاح، اثرات جانبی را توضیح می‌دهد و تأیید شما را می‌خواهد.
+سپس ایجنت بررسی عمیق مخزن فعلی را انجام می‌دهد. هر آسیب‌پذیری را شناسایی و فهرست می‌کند و محدودیت درخواست API، honeypot امنیتی و هشدار پنل مدیر را بررسی می‌کند. هر محدودیت نامعلوم را می‌پرسد و تا تأیید یافته‌ها و اثرات جانبی آن‌ها کد را تغییر نمی‌دهد. پس از بررسی، یافته‌ها را به شکل عاجل، اصلاح بعدی، نیاز به مقدار و بعداً فهرست می‌کند. هر سطر شناسه و موضوع را نشان می‌دهد. می‌گوید مرحلهٔ بعدی چیست. می‌توانید بگویید `از عاجل آغاز کن. ادامه بده.` یا یک موضوع را نام ببرید و سپس یافته‌هایی را که تکرار می‌کند تأیید کنید. پس از یک مرحله، مرحلهٔ بعدی را پیشنهاد می‌کند. می‌توانید بگویید `باشه، بله، با بعدی ادامه بده.` پیش از اصلاح، اثرات جانبی را توضیح می‌دهد و تأیید شما را می‌خواهد.
 
 گام‌های اختیاری بعدی، اگر پروژه تنظیمات ذخیره‌شده بخواهد:
 

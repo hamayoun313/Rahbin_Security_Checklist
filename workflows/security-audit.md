@@ -20,10 +20,16 @@
    - **Exposure:** can it be reached, can an attacker control it, and what would they gain? Use `unknown` when unsure. These answers guide severity. They never remove a finding: a missing required control is still reported.
 8. **Search for the same mistake** across the whole authorized scope after confirming a finding. Record how you searched. Each separate instance gets its own finding and its own approval.
 9. **Report gaps in coverage**, including modules marked `planned` and inputs marked `not_checked`.
+10. **Complete these required checks.** Record each linked control as `compliant`, `noncompliant`, `not_applicable` or `unable_to_verify`:
+    - an in-depth audit of every applicable control in scope
+    - every vulnerability identified and listed with an ID and topic
+    - API rate limiting on the server, including [SEC-001](../standards/SEC-001-rate-limiting.md)
+    - security honeypots that detect suspicious activity and log only approved attacker information, [SEC-016-011](../standards/SEC-016-logging-alerts.md)
+    - security alerts shown directly in the admin panel, [SEC-016-010](../standards/SEC-016-logging-alerts.md)
 
 **Urgent findings.** Stop and report immediately, with secrets redacted. Give the evidence, affected parts, uncertainty and smallest proposed fix. Follow [Approval](finding-approval.md) for an emergency fix, then resume the audit.
 
-After the audit is complete, present the findings in the phases in [Approval](finding-approval.md), each with its ID and topic. Guide the developer to the next phase. Do not change code until a finding is approved and its side effects are approved.
+After the audit is complete, present the findings in the phases in [Approval](finding-approval.md), each with its ID and topic. Guide the developer to the next phase. Identify and list every vulnerability first. Fix only after the finding and its side effects are approved. Do not change code until then.
 
 Read files and run safe local checks only. Use synthetic data. Do not change project code during the audit.
 
@@ -47,9 +53,15 @@ Read files and run safe local checks only. Use synthetic data. Do not change pro
    - **در معرض بودن:** آیا قابل دسترس است، آیا مهاجم می‌تواند آن را کنترول کند و چه چیزی به دست می‌آورد؟ اگر مطمئن نیستید `unknown` بنویسید. این پاسخ‌ها به تعیین شدت کمک می‌کنند. آن‌ها هرگز یافته را حذف نمی‌کنند: نبود کنترول لازم باز هم گزارش می‌شود.
 8. **همان اشتباه را جستجو کنید** در تمام محدودهٔ مجاز، پس از تأیید یک یافته. روش جستجو را ثبت کنید. هر مورد جداگانه یافته و تأیید جداگانه می‌گیرد.
 9. **کمبود پوشش را گزارش دهید**، به‌شمول معیارهایی که وضعیت `planned` و ورودی‌هایی که نتیجهٔ `not_checked` دارند.
+10. **این بررسی‌های لازم را کامل کنید.** هر کنترول مرتبط را با وضعیت `compliant`، `noncompliant`، `not_applicable` یا `unable_to_verify` ثبت کنید:
+    - بررسی عمیق هر کنترول قابل اجرا در محدوده
+    - هر آسیب‌پذیری شناسایی و با شناسه و موضوع فهرست شده باشد
+    - محدودیت درخواست API در سرور، به‌شمول [SEC-001](../standards/SEC-001-rate-limiting.md)
+    - تلهٔ امنیتی (honeypot) که فعالیت مشکوک را تشخیص دهد و تنها معلومات تأییدشدهٔ مهاجم را ثبت کند، [SEC-016-011](../standards/SEC-016-logging-alerts.md)
+    - هشدار امنیتی که مستقیم در پنل مدیر نشان داده شود، [SEC-016-010](../standards/SEC-016-logging-alerts.md)
 
 **یافته‌های عاجل.** توقف کنید و فوراً گزارش دهید و اسرار را پنهان کنید. شواهد، بخش‌های متأثر، میزان عدم اطمینان و کوچک‌ترین اصلاح پیشنهادی را بنویسید. برای اصلاح اضطراری، [روند تأیید](finding-approval.md) را رعایت کنید و سپس بررسی را ادامه دهید.
 
-پس از تکمیل بررسی، یافته‌ها را در مرحله‌های [روند تأیید](finding-approval.md)، هر کدام با شناسه و موضوع، ارائه کنید. توسعه‌دهنده را به مرحلهٔ بعدی راهنمایی کنید. تا تأیید یک یافته و تأیید اثرات جانبی آن، کد را تغییر ندهید.
+پس از تکمیل بررسی، یافته‌ها را در مرحله‌های [روند تأیید](finding-approval.md)، هر کدام با شناسه و موضوع، ارائه کنید. توسعه‌دهنده را به مرحلهٔ بعدی راهنمایی کنید. نخست هر آسیب‌پذیری را شناسایی و فهرست کنید. اصلاح تنها پس از تأیید یافته و اثرات جانبی آن انجام شود. تا آن زمان کد را تغییر ندهید.
 
 تنها فایل‌ها را بخوانید و بررسی‌های محلی مصون را اجرا کنید. از معلومات ساختگی استفاده کنید. در جریان بررسی، کد پروژه را تغییر ندهید.

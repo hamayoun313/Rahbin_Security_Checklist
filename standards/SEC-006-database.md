@@ -1,6 +1,6 @@
 # SEC-006 — Database Security / امنیت پایگاه داده
 
-**Version / نسخه:** 0.9.5-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
+**Version / نسخه:** 0.9.6-draft · **Status / وضعیت:** approved, baselines approved / تأییدشده، سطوح پایه تأییدشده
 
 ## Overview / معرفی
 
