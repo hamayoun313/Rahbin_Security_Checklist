@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "framework_version": "0.8.1-draft",
+  "framework_commit": null,
+  "project_id": "example-shop",
+  "responsible_developer": "Dev Example",
+  "components": [
+    "API",
+    "web client"
+  ],
+  "authorized_paths": [
+    "src/",
+    "tests/"
+  ],
+  "excluded_paths": [
+    "vendor/"
+  ],
+  "report_storage": {
+    "location": "private example folder",
+    "access": "example team",
+    "retention": "example period"
+  },
+  "second_approvers": [
+    "Second Example"
+  ],
+  "cto_notification_channel": "example channel",
+  "raised_baselines": [],
+  "limits": [
+    {
+      "limit_id": "LIM-0001",
+      "control_id": "SEC-001-001",
+      "operation": "password login",
+      "counting_unit": "failed attempt",
+      "threshold": 7,
+      "window_seconds": 840,
+      "identity_scope": [
+        "account"
+      ],
+      "restriction": "temporary refusal",
+      "restriction_seconds": 840,
+      "reset_conditions": "window expiry",
+      "limiter_failure_behavior": "fail_closed",
+      "failure_notes": null,
+      "exceptions": [],
+      "status": "approved",
+      "approved_by": "Dev Example",
+      "approved_on": "2026-01-05"
+    },
+    {
+      "limit_id": "LIM-0002",
+      "control_id": "SEC-001-003",
+      "operation": "OTP verification",
+      "counting_unit": "failed attempt",
+      "threshold": 6,
+      "window_seconds": 780,
+      "identity_scope": [
+        "account",
+        "challenge"
+      ],
+      "restriction": "invalidate challenge",
+      "restriction_seconds": 780,
+      "reset_conditions": "window expiry",
+      "limiter_failure_behavior": "fail_closed",
+      "failure_notes": null,
+      "exceptions": [],
+      "status": "approved",
+      "approved_by": "Dev Example",
+      "approved_on": "2026-01-05"
+    },
+    {
+      "limit_id": "LIM-0003",
+      "control_id": "SEC-001-009",
+      "operation": "coupon check",
+      "counting_unit": null,
+      "threshold": null,
+      "window_seconds": null,
+      "identity_scope": [],
+      "restriction": null,
+      "restriction_seconds": null,
+      "reset_conditions": null,
+      "limiter_failure_behavior": null,
+      "failure_notes": null,
+      "exceptions": [],
+      "status": "pending",
+      "approved_by": null,
+      "approved_on": null
+    }
+  ]
+}

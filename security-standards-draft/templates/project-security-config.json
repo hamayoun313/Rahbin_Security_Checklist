@@ -1,0 +1,38 @@
+{
+  "synthetic": false,
+  "framework_version": "0.8.1-draft",
+  "framework_commit": null,
+  "project_id": "REPLACE",
+  "responsible_developer": null,
+  "components": [],
+  "authorized_paths": [],
+  "excluded_paths": [],
+  "report_storage": {
+    "location": null,
+    "access": null,
+    "retention": null
+  },
+  "second_approvers": [],
+  "cto_notification_channel": null,
+  "raised_baselines": [],
+  "limits": [
+    {
+      "limit_id": "LIM-0001",
+      "control_id": "SEC-001-001",
+      "operation": "password login",
+      "counting_unit": null,
+      "threshold": null,
+      "window_seconds": null,
+      "identity_scope": [],
+      "restriction": null,
+      "restriction_seconds": null,
+      "reset_conditions": null,
+      "limiter_failure_behavior": null,
+      "failure_notes": null,
+      "exceptions": [],
+      "status": "pending",
+      "approved_by": null,
+      "approved_on": null
+    }
+  ]
+}

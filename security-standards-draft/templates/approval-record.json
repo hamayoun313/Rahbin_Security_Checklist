@@ -1,0 +1,15 @@
+[
+  {
+    "approval_id": "APR-0001",
+    "subject_type": "finding",
+    "subject_id": "FND-0001",
+    "decision": "deferred",
+    "emergency_fix": false,
+    "approver": "REPLACE",
+    "decided_at": "2000-01-01T00:00:00Z",
+    "source": "direct_session_reply",
+    "session_reference": "REPLACE",
+    "exact_words": "REPLACE with the reply that names FND-0001",
+    "scope": "REPLACE"
+  }
+]

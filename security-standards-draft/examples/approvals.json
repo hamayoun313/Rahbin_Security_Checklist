@@ -1,0 +1,28 @@
+[
+  {
+    "approval_id": "APR-0001",
+    "subject_type": "finding",
+    "subject_id": "FND-0001",
+    "decision": "approved",
+    "emergency_fix": true,
+    "approver": "Dev Example",
+    "decided_at": "2026-01-06T09:10:00Z",
+    "source": "direct_session_reply",
+    "session_reference": "example-session",
+    "exact_words": "Approve the emergency fix for FND-0001.",
+    "scope": "src/otp failure count only"
+  },
+  {
+    "approval_id": "APR-0002",
+    "subject_type": "finding",
+    "subject_id": "FND-0002",
+    "decision": "deferred",
+    "emergency_fix": false,
+    "approver": "Dev Example",
+    "decided_at": "2026-01-06T12:30:00Z",
+    "source": "direct_session_reply",
+    "session_reference": "example-session",
+    "exact_words": "Defer FND-0002.",
+    "scope": "none"
+  }
+]

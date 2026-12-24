@@ -1,0 +1,31 @@
+[
+  {
+    "exception_id": "EXC-0001",
+    "control_id": "SEC-001-004",
+    "finding_ids": [],
+    "scope": "synthetic recovery test page",
+    "reason": "example only",
+    "requested_by": "Dev Example",
+    "approvals": [
+      {
+        "role": "responsible_developer",
+        "name": "Dev Example",
+        "approved_on": "2026-01-06",
+        "confirmation_location": "example-session"
+      },
+      {
+        "role": "second_approver",
+        "name": "Second Example",
+        "approved_on": "2026-01-06",
+        "confirmation_location": "example review system"
+      }
+    ],
+    "cto_notified_on": "2026-01-06",
+    "expires_on": "2026-01-20",
+    "review_on": "2026-01-13",
+    "compensating_measures": [
+      "test page is not public"
+    ],
+    "status": "revoked"
+  }
+]

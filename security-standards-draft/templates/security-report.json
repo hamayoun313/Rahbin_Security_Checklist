@@ -1,0 +1,25 @@
+{
+  "synthetic": false,
+  "report_id": "REPLACE",
+  "framework_version": "0.8.1-draft",
+  "project_id": "REPLACE",
+  "audit_trigger": "explicit_request",
+  "triggered_by": "REPLACE",
+  "branch": "REPLACE",
+  "commit": "REPLACE",
+  "uncommitted_changes": false,
+  "authorized_paths": [
+    "REPLACE"
+  ],
+  "excluded_paths": [],
+  "stack": [],
+  "audit_status": "in_progress",
+  "started_at": "2000-01-01T00:00:00Z",
+  "completed_at": null,
+  "coverage_limitations": [],
+  "controls": [],
+  "findings": [],
+  "exception_ids": [],
+  "residual_risks": [],
+  "inputs": []
+}

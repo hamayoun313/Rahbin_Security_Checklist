@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project security config",
+  "description": "Project values. Missing limits stay null with status pending.",
+  "type": "object",
+  "properties": {
+    "synthetic": {
+      "type": "boolean"
+    },
+    "framework_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "framework_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responsible_developer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authorized_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "excluded_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "report_storage": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retention": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "access",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "second_approvers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cto_notification_channel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raised_baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "pattern": "^SEC-\\d{3}-\\d{3}$"
+          },
+          "raised_to": {
+            "enum": [
+              "Low",
+              "Medium",
+              "High",
+              "Critical"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_criteria": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "control_id",
+          "raised_to",
+          "reason",
+          "approved_by",
+          "project_criteria"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "limit_id": {
+            "type": "string",
+            "pattern": "^LIM-\\d{4}$"
+          },
+          "control_id": {
+            "type": "string",
+            "pattern": "^SEC-\\d{3}-\\d{3}$"
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "counting_unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "threshold": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "window_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "identity_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "restriction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "restriction_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "reset_conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limiter_failure_behavior": {
+            "enum": [
+              "fail_closed",
+              "fail_open",
+              "fallback",
+              null
+            ]
+          },
+          "failure_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved"
+            ]
+          },
+          "approved_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approved_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "limit_id",
+          "control_id",
+          "operation",
+          "counting_unit",
+          "threshold",
+          "window_seconds",
+          "identity_scope",
+          "restriction",
+          "restriction_seconds",
+          "reset_conditions",
+          "limiter_failure_behavior",
+          "failure_notes",
+          "exceptions",
+          "status",
+          "approved_by",
+          "approved_on"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "synthetic",
+    "framework_version",
+    "framework_commit",
+    "project_id",
+    "responsible_developer",
+    "components",
+    "authorized_paths",
+    "excluded_paths",
+    "report_storage",
+    "second_approvers",
+    "cto_notification_channel",
+    "raised_baselines",
+    "limits"
+  ],
+  "additionalProperties": false
+}

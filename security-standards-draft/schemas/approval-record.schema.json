@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approval record",
+  "description": "A log of a direct reply in the session. The record itself is not an approval.",
+  "type": "object",
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "pattern": "^APR-\\d{4}$"
+    },
+    "subject_type": {
+      "enum": [
+        "finding",
+        "production_deployment"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "approved",
+        "rejected",
+        "deferred"
+      ]
+    },
+    "emergency_fix": {
+      "type": "boolean"
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decided_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "source": {
+      "enum": [
+        "direct_session_reply"
+      ]
+    },
+    "session_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exact_words": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "approval_id",
+    "subject_type",
+    "subject_id",
+    "decision",
+    "emergency_fix",
+    "approver",
+    "decided_at",
+    "source",
+    "session_reference",
+    "exact_words",
+    "scope"
+  ],
+  "additionalProperties": false
+}

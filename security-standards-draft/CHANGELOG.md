@@ -1,0 +1,127 @@
+# Changelog / فهرست تغییرات
+
+## 0.8.1-draft — 2026-12-24
+
+**English**
+
+- Ran the eight agent scenarios with Claude on a made-up project. All passed; the record states the limits of the run.
+- Corrected SEC-002-002: scrypt settings that OWASP lists as equal are also accepted.
+
+**دری**
+
+- هشت سناریوی ایجنت با Claude روی پروژهٔ ساختگی اجرا شد. همه موفق بودند؛ محدودیت‌های اجرا در ثبت آن آمده است.
+- SEC-002-002 اصلاح شد: تنظیمات scrypt که OWASP برابر می‌داند نیز پذیرفته می‌شود.
+
+## 0.8.0-draft — 2026-12-23
+
+**English**
+
+- Checked the listed sources online and recorded the version, date and unread parts in the source map.
+- Added three stricter sign-in rules to SEC-002, approved by the CTO (DEC-049): email codes do not count as MFA, a password reset does not sign the user in, and a passkey used alone where MFA is required needs user verification.
+- Added minimum values for password hashing, codes, recovery codes and session IDs, plus smaller corrections in SEC-001, SEC-004, SEC-012, SEC-014, SEC-017, SEC-020, SEC-021 and severity scoring.
+- Used the 2026 OWASP list for AI applications instead of the 2025 list. No control or baseline changed.
+
+**دری**
+
+- منابع فهرست‌شده آنلاین بررسی شدند و نسخه، تاریخ و بخش خوانده‌نشده در نقشهٔ منابع ثبت شد.
+- سه قانون سخت‌گیرانه‌تر ورود با تأیید CTO به SEC-002 افزوده شد (DEC-049): کد ایمیل MFA شمرده نمی‌شود، بازنشانی رمز کاربر را وارد نمی‌کند، و passkey تنها، در جایی که MFA لازم است، به تأیید کاربر (user verification) نیاز دارد.
+- حداقل مقدار برای هش رمز، کد، کد بازیابی و شناسهٔ نشست و اصلاحات کوچک‌تر در SEC-001، SEC-004، SEC-012، SEC-014، SEC-017، SEC-020، SEC-021 و نمره‌دهی شدت افزوده شد.
+- به‌جای فهرست ۲۰۲۵، فهرست ۲۰۲۶ OWASP برای برنامه‌های هوش مصنوعی استفاده شد. هیچ کنترول یا سطح پایه تغییر نکرد.
+
+## 0.7.0-draft — 2026-12-23
+
+**English**
+
+- Added SEC-016 (logging and alerts), SEC-017 (backup and recovery), SEC-018 (payments), SEC-019 (privacy), SEC-020 (testing and incidents) and SEC-021 (AI applications), with 60 controls. All 21 modules now have a draft.
+- Replaced notes about planned modules with links, and added the remaining candidate sources to the source map. They are not checked yet.
+- Not released.
+
+**دری**
+
+- معیارهای SEC-016 (ثبت و هشدار)، SEC-017 (پشتیبان و بازیابی)، SEC-018 (پرداخت)، SEC-019 (حریم خصوصی)، SEC-020 (آزمایش و رویداد) و SEC-021 (هوش مصنوعی) با 60 کنترول اضافه شدند. اکنون هر ۲۱ معیار پیش‌نویس دارد.
+- یادداشت‌های مربوط به معیارهای در پلان با لینک جایگزین شدند و منابع پیشنهادی باقی‌مانده به نقشهٔ منابع افزوده شدند. این منابع هنوز بررسی نشده‌اند.
+- این نسخه نشر نشده است.
+
+## 0.6.0-draft — 2026-12-23
+
+**English**
+
+- Added SEC-011 (web), SEC-012 (mobile), SEC-013 (servers and cloud), SEC-014 (dependencies) and SEC-015 (GitHub and CI/CD), with 49 controls.
+- Not released. SEC-016 to SEC-021 are not written.
+
+**دری**
+
+- معیارهای SEC-011 (وب)، SEC-012 (موبایل)، SEC-013 (سرور و ابر)، SEC-014 (وابستگی‌ها) و SEC-015 (GitHub و CI/CD) با 49 کنترول اضافه شدند.
+- این نسخه نشر نشده است. SEC-016 تا SEC-021 نوشته نشده‌اند.
+
+## 0.5.0-draft — 2026-12-23
+
+**English**
+
+- Added SEC-006 (databases), SEC-007 (input and injection), SEC-008 (file uploads), SEC-009 (secrets) and SEC-010 (encryption), with 48 controls.
+- Not released. SEC-011 to SEC-021 are not written.
+
+**دری**
+
+- معیارهای SEC-006 (پایگاه داده)، SEC-007 (ورودی و تزریق)، SEC-008 (بارگذاری فایل)، SEC-009 (اسرار) و SEC-010 (رمزگذاری) با 48 کنترول اضافه شدند.
+- این نسخه نشر نشده است. SEC-011 تا SEC-021 نوشته نشده‌اند.
+
+## 0.4.0-draft — 2026-12-23
+
+**English**
+
+- Added SEC-003 (authorization), SEC-004 (sessions and tokens) and SEC-005 (APIs), with 30 controls.
+- The CTO approved all 175 controls and baselines for SEC-003 to SEC-020.
+- Not released. SEC-006 to SEC-021 are not written.
+
+**دری**
+
+- معیارهای SEC-003 (صلاحیت‌ها)، SEC-004 (نشست و توکن) و SEC-005 (API) با 30 کنترول اضافه شدند.
+- CTO همهٔ 175 کنترول و سطح پایهٔ SEC-003 تا SEC-020 را تأیید کرد.
+- این نسخه نشر نشده است. SEC-006 تا SEC-021 نوشته نشده‌اند.
+
+## 0.3.0-draft — 2026-12-23
+
+**English**
+
+- The audit now tracks every input to a result, records proof level and exposure for each finding, and searches for the same mistake elsewhere.
+- Added test patterns for access, AI tool chains and AI data leaks.
+- The report format changed: reports need `inputs`, and findings need `proof`, `exposure` and `pattern_search`. Reports from earlier drafts must be updated.
+
+**دری**
+
+- بررسی اکنون هر ورودی را تا نتیجه دنبال می‌کند، سطح اثبات و در معرض بودن هر یافته را ثبت می‌کند و همان اشتباه را در جاهای دیگر جستجو می‌کند.
+- الگوهای آزمایش برای دسترسی، زنجیرهٔ ابزار و نشت معلومات هوش مصنوعی اضافه شدند.
+- ساختار گزارش تغییر کرد: گزارش به `inputs` و یافته به `proof`، `exposure` و `pattern_search` نیاز دارد. گزارش‌های پیش‌نویس‌های قبلی باید به‌روز شوند.
+
+## 0.2.0-draft — 2026-12-23
+
+**English**
+
+- The CTO approved the 12 SEC-001 baselines and the 12 SEC-002 baselines.
+- Added SEC-002, Authentication & Password Security, with 12 controls.
+- Added proposed control lists for SEC-003 to SEC-020. They need CTO approval.
+- The validator now checks that baseline approval status matches between each standard and the catalog.
+- Not released. SEC-003 to SEC-021 are not written, and external sources have not been checked.
+
+**دری**
+
+- CTO سطوح پایهٔ هر ۱۲ کنترول SEC-001 و هر ۱۲ کنترول SEC-002 را تأیید کرد.
+- معیار SEC-002 برای احراز هویت و امنیت رمز با ۱۲ کنترول اضافه شد.
+- فهرست پیشنهادی کنترول‌های SEC-003 تا SEC-020 اضافه شد و به تأیید CTO نیاز دارد.
+- ابزار بررسی اکنون یکسان‌بودن وضعیت تأیید سطح پایه را در هر معیار و فهرست کنترول می‌کند.
+- این نسخه نشر نشده است. SEC-003 تا SEC-021 نوشته نشده‌اند و منابع بیرونی بررسی نشده‌اند.
+
+## 0.1.0-draft — 2026-12-23
+
+**English**
+
+- Added the agent entry point, workflows, guides, record schemas, templates and offline validators.
+- Added SEC-001, Rate Limiting & Abuse Prevention, with 12 controls. Its baselines are proposed and need CTO approval.
+- Not released. SEC-002 to SEC-021 are not written, and external sources have not been checked.
+
+**دری**
+
+- نقطهٔ آغاز ایجنت، مراحل کار، راهنماها، ساختار ثبت‌ها، قالب‌ها و ابزارهای بررسی آفلاین اضافه شدند.
+- معیار SEC-001 برای محدودسازی درخواست‌ها و جلوگیری از سوءاستفاده با ۱۲ کنترول اضافه شد. سطح پایهٔ کنترول‌ها پیشنهادی است و به تأیید CTO نیاز دارد.
+- این نسخه نشر نشده است. SEC-002 تا SEC-021 نوشته نشده‌اند و منابع بیرونی بررسی نشده‌اند.

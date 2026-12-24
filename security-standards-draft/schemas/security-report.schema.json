@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security report",
+  "description": "Single source for the JSON and Markdown reports.",
+  "type": "object",
+  "properties": {
+    "synthetic": {
+      "type": "boolean"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "framework_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audit_trigger": {
+      "enum": [
+        "explicit_request",
+        "entry_prompt"
+      ]
+    },
+    "triggered_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncommitted_changes": {
+      "type": "boolean"
+    },
+    "authorized_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "excluded_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stack": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "audit_status": {
+      "enum": [
+        "in_progress",
+        "complete"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "pattern": "^SEC-\\d{3}-\\d{3}$"
+          },
+          "status": {
+            "enum": [
+              "compliant",
+              "noncompliant",
+              "not_applicable",
+              "unable_to_verify"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "control_id",
+          "status",
+          "reason",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^FND-\\d{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "control_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SEC-\\d{3}-\\d{3}$"
+            },
+            "minItems": 1
+          },
+          "urgent": {
+            "type": "boolean"
+          },
+          "reported_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "affected": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "CVSS:4.0",
+                  "risk_matrix",
+                  "pending"
+                ]
+              },
+              "vector": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "likelihood": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 5
+              },
+              "impact": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 5
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 25
+              },
+              "label": {
+                "enum": [
+                  "None",
+                  "Low",
+                  "Medium",
+                  "High",
+                  "Critical",
+                  null
+                ]
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "method",
+              "vector",
+              "likelihood",
+              "impact",
+              "score",
+              "label",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "proposed_fix": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "approved",
+              "rejected",
+              "deferred",
+              "implemented",
+              "verified",
+              "unresolved"
+            ]
+          },
+          "approval_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^APR-\\d{4}$"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "test_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "result": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "blocked"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "test_id",
+                "result",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "residual_risk": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "proof": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "enum": [
+                  "tested",
+                  "code_only"
+                ]
+              },
+              "details": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "level",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "exposure": {
+            "type": "object",
+            "properties": {
+              "reachable": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "unknown"
+                ]
+              },
+              "attacker_controlled": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "unknown"
+                ]
+              },
+              "attacker_gain": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reachable",
+              "attacker_controlled",
+              "attacker_gain"
+            ],
+            "additionalProperties": false
+          },
+          "pattern_search": {
+            "type": "object",
+            "properties": {
+              "done": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "string",
+                "minLength": 1
+              },
+              "related_finding_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^FND-\\d{4}$"
+                }
+              }
+            },
+            "required": [
+              "done",
+              "details",
+              "related_finding_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "finding_id",
+          "title",
+          "control_ids",
+          "urgent",
+          "reported_at",
+          "affected",
+          "evidence",
+          "impact",
+          "severity",
+          "proposed_fix",
+          "required_tests",
+          "status",
+          "approval_id",
+          "changes",
+          "tests",
+          "residual_risk",
+          "proof",
+          "exposure",
+          "pattern_search"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "exception_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EXC-\\d{4}$"
+      }
+    },
+    "residual_risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "input_id": {
+            "type": "string",
+            "pattern": "^INP-\\d{4}$"
+          },
+          "entry_point": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "finding",
+              "safe",
+              "not_checked"
+            ]
+          },
+          "finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^FND-\\d{4}$"
+            }
+          },
+          "details": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "input_id",
+          "entry_point",
+          "result",
+          "finding_ids",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "synthetic",
+    "report_id",
+    "framework_version",
+    "project_id",
+    "audit_trigger",
+    "triggered_by",
+    "branch",
+    "commit",
+    "uncommitted_changes",
+    "authorized_paths",
+    "excluded_paths",
+    "stack",
+    "audit_status",
+    "started_at",
+    "completed_at",
+    "coverage_limitations",
+    "controls",
+    "findings",
+    "exception_ids",
+    "residual_risks",
+    "inputs"
+  ],
+  "additionalProperties": false
+}

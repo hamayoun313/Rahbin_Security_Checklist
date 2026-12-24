@@ -1,0 +1,16 @@
+[
+  {
+    "exception_id": "EXC-0001",
+    "control_id": "SEC-001-003",
+    "finding_ids": [],
+    "scope": "REPLACE",
+    "reason": "REPLACE",
+    "requested_by": "REPLACE",
+    "approvals": [],
+    "cto_notified_on": null,
+    "expires_on": "2000-01-02",
+    "review_on": "2000-01-01",
+    "compensating_measures": [],
+    "status": "pending"
+  }
+]

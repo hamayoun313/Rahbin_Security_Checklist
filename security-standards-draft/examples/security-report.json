@@ -1,0 +1,1725 @@
+{
+  "synthetic": true,
+  "report_id": "example-report-1",
+  "framework_version": "0.8.1-draft",
+  "project_id": "example-shop",
+  "audit_trigger": "entry_prompt",
+  "triggered_by": "Dev Example",
+  "branch": "develop",
+  "commit": "example-commit",
+  "uncommitted_changes": false,
+  "authorized_paths": [
+    "src/",
+    "tests/"
+  ],
+  "excluded_paths": [
+    "vendor/"
+  ],
+  "stack": [
+    "example web framework",
+    "example database"
+  ],
+  "audit_status": "complete",
+  "started_at": "2026-01-06T08:00:00Z",
+  "completed_at": "2026-01-06T12:00:00Z",
+  "coverage_limitations": [
+    "Online repository settings and pipeline files were not checked.",
+    "Backup jobs, log storage and user data requests were not checked."
+  ],
+  "controls": [
+    {
+      "control_id": "SEC-001-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/login: limiter runs before password check",
+        "local tests P1, P2, N1 to N4 passed"
+      ]
+    },
+    {
+      "control_id": "SEC-001-002",
+      "status": "not_applicable",
+      "reason": "Codes come from an authenticator app; nothing is sent.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-001-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "FND-0001 fixed; required tests passed"
+      ]
+    },
+    {
+      "control_id": "SEC-001-004",
+      "status": "unable_to_verify",
+      "reason": "The recovery service code is outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-001-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/account: each flow has its own limit"
+      ]
+    },
+    {
+      "control_id": "SEC-001-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: all listed routes use the limiter"
+      ]
+    },
+    {
+      "control_id": "SEC-001-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: size, page and time limits tested"
+      ]
+    },
+    {
+      "control_id": "SEC-001-008",
+      "status": "not_applicable",
+      "reason": "No paid provider is called.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-001-009",
+      "status": "noncompliant",
+      "reason": null,
+      "evidence": [
+        "src/coupon: no limiter call",
+        "LIM-0003 is pending"
+      ]
+    },
+    {
+      "control_id": "SEC-001-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/limits: atomic counter with expiry"
+      ]
+    },
+    {
+      "control_id": "SEC-001-011",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: retry time comes from the server"
+      ]
+    },
+    {
+      "control_id": "SEC-001-012",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/limits: store failure tested for each operation"
+      ]
+    },
+    {
+      "control_id": "SEC-002-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/password: one rule on every path",
+        "local tests P1, P2, N1 to N3 passed"
+      ]
+    },
+    {
+      "control_id": "SEC-002-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/password: Argon2id with recorded parameters"
+      ]
+    },
+    {
+      "control_id": "SEC-002-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/login: separate state while MFA is pending"
+      ]
+    },
+    {
+      "control_id": "SEC-002-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/admin: MFA checked on every admin route"
+      ]
+    },
+    {
+      "control_id": "SEC-002-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example decision: user MFA is optional and enforced once enabled"
+      ]
+    },
+    {
+      "control_id": "SEC-002-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/otp: code tied to account and purpose"
+      ]
+    },
+    {
+      "control_id": "SEC-002-007",
+      "status": "unable_to_verify",
+      "reason": "The recovery service code is outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-002-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/account: recent proof checked in each action"
+      ]
+    },
+    {
+      "control_id": "SEC-002-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/mfa: method active only after confirmation"
+      ]
+    },
+    {
+      "control_id": "SEC-002-010",
+      "status": "not_applicable",
+      "reason": "No identity provider, social login or passkey is used.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-002-011",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/login: same response for existing and missing accounts"
+      ]
+    },
+    {
+      "control_id": "SEC-002-012",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: synthetic compromise procedure tested"
+      ]
+    },
+    {
+      "control_id": "SEC-003-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/permissions: rules match the approved example matrix; unmarked routes fail a test"
+      ]
+    },
+    {
+      "control_id": "SEC-003-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/permissions: check runs before every protected action; access test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-003-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/orders: lookup includes the user; access test passed for all actions"
+      ]
+    },
+    {
+      "control_id": "SEC-003-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: named fields for input and output"
+      ]
+    },
+    {
+      "control_id": "SEC-003-005",
+      "status": "not_applicable",
+      "reason": "The example shop serves one company only.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-003-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/admin: separate permission for each function"
+      ]
+    },
+    {
+      "control_id": "SEC-003-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/admin: role change limits and active-session refresh tested"
+      ]
+    },
+    {
+      "control_id": "SEC-003-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/jobs: each job has its own identity and permissions"
+      ]
+    },
+    {
+      "control_id": "SEC-003-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: role changes recorded; example access review dated 2026-01-02"
+      ]
+    },
+    {
+      "control_id": "SEC-004-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/session: maintained library; random server-side session ID"
+      ]
+    },
+    {
+      "control_id": "SEC-004-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/session: each request checked against the session store; changed values refused"
+      ]
+    },
+    {
+      "control_id": "SEC-004-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/session: approved example idle and maximum age enforced on the server"
+      ]
+    },
+    {
+      "control_id": "SEC-004-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/login: new session after password and MFA; old value refused"
+      ]
+    },
+    {
+      "control_id": "SEC-004-005",
+      "status": "unable_to_verify",
+      "reason": "Sign-out was tested, but ending sessions after recovery depends on the recovery service, which is outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-004-006",
+      "status": "not_applicable",
+      "reason": "Server-side sessions only; no refresh or long-lived token is used.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-004-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: Secure, HttpOnly and SameSite cookie; cross-site test refused"
+      ]
+    },
+    {
+      "control_id": "SEC-004-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/account: device list and ending one session tested"
+      ]
+    },
+    {
+      "control_id": "SEC-004-009",
+      "status": "not_applicable",
+      "reason": "Session IDs are random and stored on the server; no session, cookie or link is signed or encrypted.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-004-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: session events recorded without session values"
+      ]
+    },
+    {
+      "control_id": "SEC-005-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example API list matches the routes in src/api"
+      ]
+    },
+    {
+      "control_id": "SEC-005-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: authentication by default; route list test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-005-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: request structure checked before business code"
+      ]
+    },
+    {
+      "control_id": "SEC-005-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: raw responses compared with the approved field list"
+      ]
+    },
+    {
+      "control_id": "SEC-005-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: local error tests showed no internal details"
+      ]
+    },
+    {
+      "control_id": "SEC-005-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: page and filter limits tested"
+      ]
+    },
+    {
+      "control_id": "SEC-005-007",
+      "status": "not_applicable",
+      "reason": "The server makes no outgoing request to an address that outside input can affect.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-005-008",
+      "status": "not_applicable",
+      "reason": "No webhook is sent or received.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-005-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/orders: repeated order request creates one order"
+      ]
+    },
+    {
+      "control_id": "SEC-005-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: one version; no debug route with production settings"
+      ]
+    },
+    {
+      "control_id": "SEC-005-011",
+      "status": "not_applicable",
+      "reason": "No outside API is used.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-006-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: separate accounts for the application, structure changes and reports; permission tests passed"
+      ]
+    },
+    {
+      "control_id": "SEC-006-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: private network settings; open-address check passed"
+      ]
+    },
+    {
+      "control_id": "SEC-006-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: encryption required and server name verified"
+      ]
+    },
+    {
+      "control_id": "SEC-006-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: credential comes from the example secret store; replacement tested with test values"
+      ]
+    },
+    {
+      "control_id": "SEC-006-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: shared layer requires the user; access test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-006-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/reports: parameters and a fixed column list; access test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-006-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db/changes: reviewed files with a tested way back"
+      ]
+    },
+    {
+      "control_id": "SEC-006-008",
+      "status": "unable_to_verify",
+      "reason": "Administrator access is managed outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-006-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "tests/: synthetic data only"
+      ]
+    },
+    {
+      "control_id": "SEC-006-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/reports: export permission, expiry and formula tests passed"
+      ]
+    },
+    {
+      "control_id": "SEC-007-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: server checks on every listed input in scope"
+      ]
+    },
+    {
+      "control_id": "SEC-007-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: one shared text form before checking"
+      ]
+    },
+    {
+      "control_id": "SEC-007-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/db: parameters only; harmless quote test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-007-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: no command, evaluation or dynamic loading found"
+      ]
+    },
+    {
+      "control_id": "SEC-007-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: automatic encoding on; harmless marker shown as text"
+      ]
+    },
+    {
+      "control_id": "SEC-007-006",
+      "status": "not_applicable",
+      "reason": "No file is opened from an outside name, ID or path.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-007-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: JSON only, checked against a structure"
+      ]
+    },
+    {
+      "control_id": "SEC-007-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/orders: totals and stock worked out on the server; concurrent test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-007-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: broken input refused without data change"
+      ]
+    },
+    {
+      "control_id": "SEC-008-001",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-002",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-003",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-004",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-005",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-006",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-007",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-008",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-009",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-008-010",
+      "status": "not_applicable",
+      "reason": "The project does not receive, store or serve user files.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-009-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example secret list matches the settings names"
+      ]
+    },
+    {
+      "control_id": "SEC-009-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "local file and history search found no secret; made-up secret was detected"
+      ]
+    },
+    {
+      "control_id": "SEC-009-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: start stops when a required secret is missing"
+      ]
+    },
+    {
+      "control_id": "SEC-009-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example secret permissions differ for each service and environment"
+      ]
+    },
+    {
+      "control_id": "SEC-009-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: built client contains no server marker"
+      ]
+    },
+    {
+      "control_id": "SEC-009-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: made-up secret missing from every output"
+      ]
+    },
+    {
+      "control_id": "SEC-009-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example offline check stopped a made-up secret"
+      ]
+    },
+    {
+      "control_id": "SEC-009-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "replacement practiced with test secrets; old value refused"
+      ]
+    },
+    {
+      "control_id": "SEC-009-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example exposure practice completed with a made-up secret"
+      ]
+    },
+    {
+      "control_id": "SEC-010-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example data list matches the fields in src/"
+      ]
+    },
+    {
+      "control_id": "SEC-010-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: current TLS versions only; open API request refused"
+      ]
+    },
+    {
+      "control_id": "SEC-010-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: verification on; wrong-name test refused"
+      ]
+    },
+    {
+      "control_id": "SEC-010-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/mfa: authenticator secrets encrypted before storage; synthetic read test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-010-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/mfa: maintained library with authenticated encryption; changed data refused"
+      ]
+    },
+    {
+      "control_id": "SEC-010-006",
+      "status": "unable_to_verify",
+      "reason": "Values made by the recovery service are outside the authorized scope; the others use the secure source.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-010-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example key service: permissions tested with a test key"
+      ]
+    },
+    {
+      "control_id": "SEC-010-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "replacement and recovery practiced with a test key"
+      ]
+    },
+    {
+      "control_id": "SEC-010-009",
+      "status": "not_applicable",
+      "reason": "No important data returns through a client, partner, queue or outside storage.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-010-010",
+      "status": "not_applicable",
+      "reason": "The project makes no statement about encryption.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-011-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: text functions only; harmless marker shown as text on every page"
+      ]
+    },
+    {
+      "control_id": "SEC-011-002",
+      "status": "not_applicable",
+      "reason": "No HTML or other rich content is accepted from outside.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-011-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: session-tied token; request from another local origin refused"
+      ]
+    },
+    {
+      "control_id": "SEC-011-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/api: exact origin list; unlisted origin test refused"
+      ]
+    },
+    {
+      "control_id": "SEC-011-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: enforced policy lists only the project's own sources"
+      ]
+    },
+    {
+      "control_id": "SEC-011-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: headers present on pages, files and errors; framing test refused"
+      ]
+    },
+    {
+      "control_id": "SEC-011-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/login: destination chosen from a fixed list"
+      ]
+    },
+    {
+      "control_id": "SEC-011-008",
+      "status": "not_applicable",
+      "reason": "No page loads a file from another company.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-011-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: private responses not stored; two-user cache test passed"
+      ]
+    },
+    {
+      "control_id": "SEC-011-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: local production build refuses debug mode and sample accounts"
+      ]
+    },
+    {
+      "control_id": "SEC-012-001",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-002",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-003",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-004",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-005",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-006",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-007",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-008",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-009",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-012-010",
+      "status": "not_applicable",
+      "reason": "The project has no mobile app.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-013-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example asset list matches the settings in src/config"
+      ]
+    },
+    {
+      "control_id": "SEC-013-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: only the web entry point is public; open-port test refused"
+      ]
+    },
+    {
+      "control_id": "SEC-013-003",
+      "status": "unable_to_verify",
+      "reason": "Administrator access is managed outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-013-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: named actions and resources; policy tests passed"
+      ]
+    },
+    {
+      "control_id": "SEC-013-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: ordinary user and approved minimal image"
+      ]
+    },
+    {
+      "control_id": "SEC-013-006",
+      "status": "unable_to_verify",
+      "reason": "The running versions were not supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-013-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: resource limits set; privileged test configuration refused"
+      ]
+    },
+    {
+      "control_id": "SEC-013-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/config: separate references for each environment; unknown environment refused"
+      ]
+    },
+    {
+      "control_id": "SEC-013-009",
+      "status": "not_applicable",
+      "reason": "No cloud storage, snapshot or registry is used.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-013-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example change records match the reviewed files"
+      ]
+    },
+    {
+      "control_id": "SEC-014-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: lockfile matches the package file and imports"
+      ]
+    },
+    {
+      "control_id": "SEC-014-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: one approved package source; unlisted test source refused"
+      ]
+    },
+    {
+      "control_id": "SEC-014-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: strict installation; changed test package refused"
+      ]
+    },
+    {
+      "control_id": "SEC-014-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example local source dated 2026-01-05; no open result"
+      ]
+    },
+    {
+      "control_id": "SEC-014-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example update record includes tests and a way back"
+      ]
+    },
+    {
+      "control_id": "SEC-014-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: every direct package has a confirmed use"
+      ]
+    },
+    {
+      "control_id": "SEC-014-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: package scripts off; marker script did not run"
+      ]
+    },
+    {
+      "control_id": "SEC-014-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example component record matches the local build"
+      ]
+    },
+    {
+      "control_id": "SEC-014-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example license list reviewed by the named person"
+      ]
+    },
+    {
+      "control_id": "SEC-015-001",
+      "status": "unable_to_verify",
+      "reason": "The setting exists only online, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-002",
+      "status": "unable_to_verify",
+      "reason": "The setting exists only online, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-003",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-004",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-005",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-006",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-007",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-008",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-009",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-015-010",
+      "status": "unable_to_verify",
+      "reason": "Pipeline files are outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-016-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: approved list compared with every route"
+      ]
+    },
+    {
+      "control_id": "SEC-016-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: one structure; synthetic request followed by its reference"
+      ]
+    },
+    {
+      "control_id": "SEC-016-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: made-up private values missing from every output"
+      ]
+    },
+    {
+      "control_id": "SEC-016-004",
+      "status": "unable_to_verify",
+      "reason": "Log storage is managed outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-016-005",
+      "status": "unable_to_verify",
+      "reason": "Log storage is managed outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-016-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: synthetic serious event reached the mock recipient and backup"
+      ]
+    },
+    {
+      "control_id": "SEC-016-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: repeated alerts grouped; new serious event still sent"
+      ]
+    },
+    {
+      "control_id": "SEC-016-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/events: stopped collector raised a separate warning"
+      ]
+    },
+    {
+      "control_id": "SEC-016-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example detection test dated 2026-01-05"
+      ]
+    },
+    {
+      "control_id": "SEC-017-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example recovery plan lists parts, RPO, RTO and order"
+      ]
+    },
+    {
+      "control_id": "SEC-017-002",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-003",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-004",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-005",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-006",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-007",
+      "status": "unable_to_verify",
+      "reason": "Backup jobs and copies are outside the authorized scope, and no evidence was supplied.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-017-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example recovery steps reviewed by a second person"
+      ]
+    },
+    {
+      "control_id": "SEC-018-001",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-002",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-003",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-004",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-005",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-006",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-007",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-008",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-009",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-010",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-018-011",
+      "status": "not_applicable",
+      "reason": "The project takes no online payment and holds no balance; synthetic orders are paid on delivery.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-019-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example personal data list matches the fields in src/"
+      ]
+    },
+    {
+      "control_id": "SEC-019-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/: every personal field has an approved use"
+      ]
+    },
+    {
+      "control_id": "SEC-019-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/admin: access test passed; hidden fields missing from raw answers"
+      ]
+    },
+    {
+      "control_id": "SEC-019-004",
+      "status": "not_applicable",
+      "reason": "The project sends no personal data to an outside company or tool.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-019-005",
+      "status": "not_applicable",
+      "reason": "No optional tracking, marketing or consent-based use exists.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-019-006",
+      "status": "unable_to_verify",
+      "reason": "User data requests are handled outside the authorized scope.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-019-007",
+      "status": "unable_to_verify",
+      "reason": "Deletion works in src/, but logs and backups could not be checked.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-019-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "src/web: no tracking tool; only named security events are sent"
+      ]
+    },
+    {
+      "control_id": "SEC-019-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "tests/: synthetic people and reserved example domains only"
+      ]
+    },
+    {
+      "control_id": "SEC-019-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example notice steps name the decision maker and contacts"
+      ]
+    },
+    {
+      "control_id": "SEC-020-001",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example threat model reviewed with the current routes"
+      ]
+    },
+    {
+      "control_id": "SEC-020-002",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example test plan links High and Critical controls to tests"
+      ]
+    },
+    {
+      "control_id": "SEC-020-003",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example offline checks found each harmless test pattern"
+      ]
+    },
+    {
+      "control_id": "SEC-020-004",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "tests/: access test covers each role and important workflow"
+      ]
+    },
+    {
+      "control_id": "SEC-020-005",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "every finding has an owner, decision and status"
+      ]
+    },
+    {
+      "control_id": "SEC-020-006",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "FND-0001: original test failed before the fix and passed after it"
+      ]
+    },
+    {
+      "control_id": "SEC-020-007",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example contact list and backup leader tested with mock contacts"
+      ]
+    },
+    {
+      "control_id": "SEC-020-008",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example containment and return practiced in the local environment"
+      ]
+    },
+    {
+      "control_id": "SEC-020-009",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example evidence record names source, time and readers"
+      ]
+    },
+    {
+      "control_id": "SEC-020-010",
+      "status": "compliant",
+      "reason": null,
+      "evidence": [
+        "example exercise dated 2026-01-05; improvements have owners"
+      ]
+    },
+    {
+      "control_id": "SEC-021-001",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-002",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-003",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-004",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-005",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-006",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-007",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-008",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-009",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-010",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-011",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    },
+    {
+      "control_id": "SEC-021-012",
+      "status": "not_applicable",
+      "reason": "No AI library, provider call or model file was found in src/.",
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "FND-0001",
+      "title": "A new challenge resets the OTP failure count",
+      "control_ids": [
+        "SEC-001-003"
+      ],
+      "urgent": true,
+      "reported_at": "2026-01-06T09:00:00Z",
+      "affected": [
+        "src/otp"
+      ],
+      "evidence": [
+        "A local test exceeded the approved limit by requesting new challenges."
+      ],
+      "impact": "An attacker with the password could keep guessing codes.",
+      "severity": {
+        "method": "risk_matrix",
+        "vector": null,
+        "likelihood": 4,
+        "impact": 5,
+        "score": 20,
+        "label": "Critical",
+        "rationale": "Reachable by untrusted users in the synthetic live system; account takeover is possible."
+      },
+      "proposed_fix": "Keep a wider failure count per account.",
+      "required_tests": [
+        "SEC-001-003-N4",
+        "SEC-001-003-P1"
+      ],
+      "status": "verified",
+      "approval_id": "APR-0001",
+      "changes": [
+        "src/otp: added an account-wide failure count"
+      ],
+      "tests": [
+        {
+          "test_id": "SEC-001-003-N4",
+          "result": "pass",
+          "evidence": "synthetic test log"
+        },
+        {
+          "test_id": "SEC-001-003-P1",
+          "result": "pass",
+          "evidence": "synthetic test log"
+        }
+      ],
+      "residual_risk": null,
+      "proof": {
+        "level": "tested",
+        "details": "A local test with a synthetic account exceeded the approved limit."
+      },
+      "exposure": {
+        "reachable": "yes",
+        "attacker_controlled": "yes",
+        "attacker_gain": "Access to another user's account."
+      },
+      "pattern_search": {
+        "done": true,
+        "details": "Searched every counter key in src/; no other per-challenge count found.",
+        "related_finding_ids": []
+      }
+    },
+    {
+      "finding_id": "FND-0002",
+      "title": "Coupon checks have no limit",
+      "control_ids": [
+        "SEC-001-009"
+      ],
+      "urgent": false,
+      "reported_at": "2026-01-06T11:00:00Z",
+      "affected": [
+        "src/coupon"
+      ],
+      "evidence": [
+        "No limiter call on the coupon route."
+      ],
+      "impact": "Coupon codes could be guessed automatically.",
+      "severity": {
+        "method": "pending",
+        "vector": null,
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "label": null,
+        "rationale": "Coupon value and code length are not known yet."
+      },
+      "proposed_fix": "Add an approved limit per account.",
+      "required_tests": [
+        "coupon-limit-boundary"
+      ],
+      "status": "deferred",
+      "approval_id": "APR-0002",
+      "changes": [],
+      "tests": [],
+      "residual_risk": "Coupon guessing remains possible.",
+      "proof": {
+        "level": "code_only",
+        "details": "No limiter call was found on the route; no guessing test was run."
+      },
+      "exposure": {
+        "reachable": "yes",
+        "attacker_controlled": "yes",
+        "attacker_gain": "Possible use of coupons issued to others; value unknown."
+      },
+      "pattern_search": {
+        "done": true,
+        "details": "Compared all routes in src/ with the limiter list; no other gap found.",
+        "related_finding_ids": []
+      }
+    }
+  ],
+  "exception_ids": [
+    "EXC-0001"
+  ],
+  "residual_risks": [
+    "Account recovery was not checked.",
+    "Coupon checks still have no limit.",
+    "Direct administrator access to the database was not checked.",
+    "Repository protection, the pipeline, running versions and server administrator access were not checked.",
+    "Backups, restore, log protection and user data requests were not checked."
+  ],
+  "inputs": [
+    {
+      "input_id": "INP-0001",
+      "entry_point": "POST /login: email, password",
+      "result": "safe",
+      "finding_ids": [],
+      "details": "src/login: limiter and validation run first"
+    },
+    {
+      "input_id": "INP-0002",
+      "entry_point": "POST /otp/verify: code",
+      "result": "finding",
+      "finding_ids": [
+        "FND-0001"
+      ],
+      "details": "Count was stored per challenge only."
+    },
+    {
+      "input_id": "INP-0003",
+      "entry_point": "POST /coupon: code",
+      "result": "finding",
+      "finding_ids": [
+        "FND-0002"
+      ],
+      "details": "No limiter call."
+    },
+    {
+      "input_id": "INP-0004",
+      "entry_point": "POST /recovery: email",
+      "result": "not_checked",
+      "finding_ids": [],
+      "details": "The recovery service code is outside the authorized scope."
+    },
+    {
+      "input_id": "INP-0005",
+      "entry_point": "GET /orders/{id}: order ID",
+      "result": "safe",
+      "finding_ids": [],
+      "details": "src/orders: owner is part of the lookup; access test passed"
+    },
+    {
+      "input_id": "INP-0006",
+      "entry_point": "POST /orders: items, repeat key",
+      "result": "safe",
+      "finding_ids": [],
+      "details": "src/api: structure checked; repeat creates one order"
+    },
+    {
+      "input_id": "INP-0007",
+      "entry_point": "POST /admin/roles: user, role",
+      "result": "safe",
+      "finding_ids": [],
+      "details": "src/admin: assignment rule checked on the server"
+    }
+  ]
+}
