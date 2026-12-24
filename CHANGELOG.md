@@ -1,5 +1,21 @@
 # Changelog / فهرست تغییرات
 
+## 0.9.0-draft — 2026-12-24
+
+**English**
+
+- The framework files now sit at the repository root, so a downloaded copy is ready to open.
+- A developer can start with two messages: `review the repo`, then `yes go ahead` after the agent asks `Should I start?`.
+- Easy-start defaults: current repository, whole-repo scope, reports in `security-reports/`, missing limits asked during the audit.
+- This draft can be used for a local review. It is still not a formal release.
+
+**دری**
+
+- فایل‌های چارچوب اکنون در ریشهٔ مخزن هستند تا نسخهٔ دانلودشده آمادهٔ باز شدن باشد.
+- توسعه‌دهنده می‌تواند با دو پیام آغاز کند: `مخزن را بررسی کن`، سپس پس از پرسش ایجنت `آیا شروع کنم؟` بگوید `بله، ادامه بده`.
+- پیش‌فرض‌های آغاز آسان: مخزن فعلی، محدودهٔ تمام مخزن، گزارش در `security-reports/`، و پرسیدن محدودیت‌های نامعلوم در جریان بررسی.
+- این پیش‌نویس را می‌توان برای بررسی محلی استفاده کرد. هنوز نشر رسمی نیست.
+
 ## 0.8.2-draft — 2026-12-24
 
 **English**

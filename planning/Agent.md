@@ -1,7 +1,7 @@
 # AI Security Standards Repository — Agent Build Roadmap
 
 **Document type:** Living planning and handoff brief, not the security repository itself  
-**Revision:** 1.16 — 2026-12-24  
+**Revision:** 1.17 — 2026-12-24  
 **Planning owner:** CTO  
 **Status:** DESIGN APPROVED, including amendments DEC-039–DEC-043 (section 7C) and SEC-021 (DEC-044, section 7D) — implementation handoff ready; no repository creation, real-project audit or deployment authorized by this file alone
 **Purpose:** Consolidate 38 prior decisions, 51 approved B01 decision items, five approved amendments (DEC-039–DEC-043) and the SEC-021 addition (DEC-044), deferred inputs, and ordered instructions for the AI agent that will build the repository.
@@ -70,6 +70,7 @@ These decisions are confirmed and must not be changed without approval. All 51 B
 | DEC-048 | SEC-003 to SEC-020 controls and baselines | All 175 controls and baselines approved as listed in `security-standards-draft/proposals/control-lists-SEC-003-to-SEC-020.md`: 26 Critical, 99 High, 48 Medium, 2 Low. Projects may raise but not lower them (DEC-043). |
 | DEC-049 | Stricter sign-in rules | A code sent by email does not count as MFA; it may confirm an address or support approved recovery. A password reset does not sign the user in. A passkey used alone where MFA is required must verify the user, checked on the server. Applies to SEC-002-006, SEC-002-007 and SEC-002-010. |
 | DEC-050 | Public repository and names | The framework repository is public, by CTO decision on 2026-12-24. Owner: `hamayoun313`. Repository: `Rahbin_Security_Checklist`. This replaces DEC-001 and every mention of a private framework repository in this plan. Project reports, findings, approvals and secrets never go into it. Company name: Rahbin. |
+| DEC-051 | Easy start | A developer can start a review with two messages: `review the repo`, then `yes go ahead` after the agent asks `Should I start?`. The agent uses default scope for the current repository and still does not change code until each finding is approved by ID. This adds a confirmation step to the short start; a fully filled entry prompt can still start the audit. Requested on 2026-12-24 so the downloaded repository is easy to use. |
 
 **B01 approval record:** On 2026-12-23 the CTO stated “Approve all B01 recommendations.” This approves all 51 entries (B01-G01–G12, B01-F01–F10, B01-S02A–G, B01-S03–S20, B01-Q01–Q04), in addition to DEC-001–DEC-038. Retain their original stable IDs. This is design approval, not authorization to create/publish a repository, modify a real project, contact external systems, run a pilot or deploy. Organization identity and project-specific values are not supplied by this batch approval.
 
@@ -907,6 +908,7 @@ Use this only after the CTO chooses to begin building:
 | 1.14 | 2026-12-23 | CTO approved the three stricter sign-in rules in SEC-002 (“Approve all three.”), recorded as DEC-049. No control or baseline changed. |
 | 1.15 | 2026-12-24 | The eight agent scenarios were run with Claude on a made-up project (“Run the scenarios.”) and passed. Results and limits are in `security-standards-draft/tests/agent-scenarios.md`. Other agent tools are not tested. No design decision changed. |
 | 1.16 | 2026-12-24 | DEC-050 recorded: the repository is public (“its ok it must be public”), with its owner and name. The CTO then gave the company name (“Use Rahbin”). |
+| 1.17 | 2026-12-24 | DEC-051 recorded: easy start with “review the repo” and “yes go ahead”. Framework files moved to the repository root. The draft can be used for a local review. |
 
 ---
 
@@ -961,3 +963,5 @@ Use this only after the CTO chooses to begin building:
 نسخهٔ ۱.۱۵: هشت سناریوی ایجنت با Claude روی پروژهٔ ساختگی اجرا و موفق شد. ابزارهای دیگر ایجنت آزمایش نشده‌اند. هیچ تصمیم طرح تغییر نکرد.
 
 نسخهٔ ۱.۱۶: CTO تصمیم گرفت که مخزن چارچوب عمومی باشد (DEC-050). این تصمیم جای DEC-001 را می‌گیرد. نام شرکت (Rahbin)، مالک و نام مخزن ثبت شد. گزارش، یافته، تأیید و راز پروژه‌ها هرگز در این مخزن گذاشته نمی‌شود.
+
+نسخهٔ ۱.۱۷: آغاز آسان ثبت شد (DEC-051): توسعه‌دهنده می‌گوید «مخزن را بررسی کن» و پس از پرسش ایجنت «آیا شروع کنم؟» می‌گوید «بله، ادامه بده». فایل‌های چارچوب به ریشهٔ مخزن منتقل شدند. این پیش‌نویس را می‌توان برای بررسی محلی استفاده کرد.

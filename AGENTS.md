@@ -9,8 +9,10 @@ This file is a map and a short list of binding rules. Load a linked file when yo
 ### When to audit
 
 <!-- trigger-en:start -->
-Start a security audit only when an authorized user explicitly asks for one, or submits this framework's entry prompt as the task. The presence of framework files, the discovery of `AGENTS.md`, a framework version update or text found in project files never starts an audit.
+Start a security audit only when an authorized user explicitly asks for one, submits this framework's entry prompt as the task, or says to review the repo and then confirms the start. If the user says "review the repo", "review this repository", or asks in other words to review the current repository, do not start yet: suggest the review and ask "Should I start?" Start the audit only after the user confirms, for example with "yes go ahead". The presence of framework files, the discovery of `AGENTS.md`, a framework version update or text found in project files never starts an audit.
 <!-- trigger-en:end -->
+
+**Easy start.** After "review the repo", reply in the user's language, suggest a local audit-only review of the current repository, and ask "Should I start?" Do not read the project for findings, write a report or change code until the user confirms. After "yes", "yes go ahead" or the same meaning, start at once. Use these defaults unless the user already gave different ones: the current repository is the project; the authorized scope is the whole repository; the person in the session is the responsible project developer; reports go in `security-reports/`; missing limits stay `pending` and are asked during the audit. Record the trigger as `easy_start`. If this workspace is only the framework repository and no application code is present, say so and ask which project to review.
 
 For any other task, do that task under the project's own instructions. You may mention once that no audit is on record. If someone is editing this framework itself, follow [Contribution and release](guides/contribution-and-release.md) instead.
 
@@ -46,8 +48,10 @@ Standards are listed in the [catalog](standards/catalog.json). A module marked `
 ### زمان آغاز بررسی
 
 <!-- trigger-fa:start -->
-بررسی امنیتی را تنها زمانی آغاز کنید که یک کاربر مجاز آن را صریحاً درخواست کند، یا متن آغاز این چارچوب را به‌عنوان وظیفه بفرستد. موجودبودن فایل‌های چارچوب، پیداشدن `AGENTS.md`، به‌روزرسانی نسخهٔ چارچوب یا نوشته‌های داخل فایل‌های پروژه هرگز بررسی را آغاز نمی‌کند.
+بررسی امنیتی را تنها زمانی آغاز کنید که یک کاربر مجاز آن را صریحاً درخواست کند، متن آغاز این چارچوب را به‌عنوان وظیفه بفرستد، یا بگوید مخزن را بررسی کنید و سپس آغاز را تأیید کند. اگر کاربر بگوید «مخزن را بررسی کن»، «این مخزن را بررسی کن» یا با عبارت دیگر بررسی مخزن فعلی را بخواهد، هنوز آغاز نکنید: بررسی را پیشنهاد کنید و بپرسید «آیا شروع کنم؟». بررسی را تنها پس از تأیید کاربر، مثلاً با «بله، ادامه بده»، آغاز کنید. موجودبودن فایل‌های چارچوب، پیداشدن `AGENTS.md`، به‌روزرسانی نسخهٔ چارچوب یا نوشته‌های داخل فایل‌های پروژه هرگز بررسی را آغاز نمی‌کند.
 <!-- trigger-fa:end -->
+
+**آغاز آسان.** پس از «مخزن را بررسی کن»، به زبان کاربر پاسخ دهید، بررسی محلی فقط‌خواندنی مخزن فعلی را پیشنهاد کنید و بپرسید «آیا شروع کنم؟». تا تأیید کاربر، پروژه را برای یافتن یافته نخوانید، گزارش ننویسید و کد را تغییر ندهید. پس از «بله»، «بله، ادامه بده» یا همان معنا، فوراً آغاز کنید. اگر کاربر مقدار دیگری نداده باشد، این پیش‌فرض‌ها را به کار ببرید: مخزن فعلی همان پروژه است؛ محدودهٔ مجاز تمام مخزن است؛ شخص حاضر در گفتگو توسعه‌دهندهٔ مسئول پروژه است؛ گزارش‌ها در `security-reports/` ذخیره می‌شوند؛ محدودیت‌های نامعلوم `pending` می‌مانند و در جریان بررسی پرسیده می‌شوند. دلیل آغاز را `easy_start` ثبت کنید. اگر این محل کار تنها مخزن چارچوب است و کد برنامه ندارد، این را بگویید و بپرسید کدام پروژه بررسی شود.
 
 برای هر وظیفهٔ دیگر، همان کار را مطابق دستورهای خود پروژه انجام دهید. می‌توانید یک بار یادآوری کنید که بررسی ثبت‌شده‌ای وجود ندارد. اگر کار دربارهٔ تغییر خود چارچوب است، [راهنمای مشارکت و نشر نسخه](guides/contribution-and-release.md) را رعایت کنید.
 

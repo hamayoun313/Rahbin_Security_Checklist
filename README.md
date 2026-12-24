@@ -2,18 +2,40 @@
 
 **Company:** Rahbin · **GitHub owner:** `hamayoun313` · **Repository:** `Rahbin_Security_Checklist`
 
-This repository is public, and this version is a draft. Do not use it in projects before a release is approved. Never add project reports, findings, approvals or secrets here.
+This repository is public. You can use this draft for a local review. It is not a formal release and claims no certification. Never add project reports, findings, approvals or secrets here.
+
+## Start / آغاز
+
+**English**
+
+1. Download or copy this repository into the project you want reviewed.
+2. Open that project in your coding agent.
+3. Say: `review the repo`
+4. The agent will ask: `Should I start?`
+5. Say: `yes go ahead`
+
+That is enough to begin. The agent audits only. It does not change code until you approve each finding by ID. Details are in [Using the framework](guides/consuming-projects.md).
+
+**دری**
+
+1. این مخزن را دانلود کنید یا در پروژه‌ای که می‌خواهید بررسی شود کاپی کنید.
+2. آن پروژه را در ایجنت برنامه‌نویسی باز کنید.
+3. بگویید: `مخزن را بررسی کن`
+4. ایجنت می‌پرسد: `آیا شروع کنم؟`
+5. بگویید: `بله، ادامه بده`
+
+همین برای آغاز کافی است. ایجنت تنها بررسی می‌کند و تا تأیید هر یافته با شناسه، کد را تغییر نمی‌دهد. جزئیات در [استفاده از چارچوب](guides/consuming-projects.md) است.
 
 ## English
 
 This framework holds the company's security requirements in one place. Authorized AI coding agents use it to audit a project, propose fixes, apply the fixes a developer approves, test them and report the results.
 
-**Status:** draft, not released. All 21 modules, SEC-001 to SEC-021, are written as drafts. They still need the checks listed in [Contribution and release](guides/contribution-and-release.md). See the [catalog](standards/catalog.json).
+**Status:** draft, usable for a local review, not a formal release. All 21 modules, SEC-001 to SEC-021, are written as drafts. They still need the checks listed in [Contribution and release](guides/contribution-and-release.md). See the [catalog](standards/catalog.json).
 
 | Need | Go to |
 |---|---|
 | Rules every agent must follow | [AGENTS.md](AGENTS.md) |
-| Start an audit | [Entry prompt](guides/agent-entry-prompt.md) |
+| Start an audit | [Easy start](guides/consuming-projects.md) |
 | Add the framework to a project | [Using the framework in a project](guides/consuming-projects.md) |
 | Adopt a new version | [Version updates](guides/version-updates.md) |
 | Score a finding | [Severity scoring](guides/severity-scoring.md) |
@@ -59,14 +81,14 @@ Passing checks show that the framework files are consistent. They do not show th
 
 این چارچوب نیازمندی‌های امنیتی شرکت را در یک محل نگه می‌دارد. ایجنت‌های مجاز برنامه‌نویسی از آن برای بررسی پروژه، پیشنهاد اصلاحات، تطبیق اصلاحاتی که توسعه‌دهنده تأیید می‌کند، آزمایش و گزارش نتایج استفاده می‌کنند.
 
-**وضعیت:** پیش‌نویس است و هنوز نشر نشده. هر ۲۱ معیار، SEC-001 تا SEC-021، به‌صورت پیش‌نویس نوشته شده‌اند. بررسی‌های [مشارکت و نشر](guides/contribution-and-release.md) هنوز لازم است. [فهرست معیارها](standards/catalog.json) را ببینید.
+**وضعیت:** پیش‌نویس است، برای بررسی محلی قابل استفاده است و نشر رسمی نیست. هر ۲۱ معیار، SEC-001 تا SEC-021، به‌صورت پیش‌نویس نوشته شده‌اند. بررسی‌های [مشارکت و نشر](guides/contribution-and-release.md) هنوز لازم است. [فهرست معیارها](standards/catalog.json) را ببینید.
 
-این مخزن عمومی است و این نسخه پیش‌نویس است. پیش از تأیید نشر رسمی، آن را در پروژه‌ها استفاده نکنید. گزارش، یافته، تأیید یا راز هیچ پروژه‌ای را در اینجا نگذارید.
+این مخزن عمومی است. این پیش‌نویس را می‌توان برای بررسی محلی استفاده کرد. نشر رسمی نیست و ادعای تصدیق‌نامه ندارد. گزارش، یافته، تأیید یا راز هیچ پروژه‌ای را در اینجا نگذارید.
 
 | نیاز | محل |
 |---|---|
 | قوانین الزامی برای همهٔ ایجنت‌ها | [AGENTS.md](AGENTS.md) |
-| آغاز بررسی | [متن آغاز](guides/agent-entry-prompt.md) |
+| آغاز بررسی | [آغاز آسان](guides/consuming-projects.md) |
 | افزودن چارچوب به پروژه | [استفاده در پروژه](guides/consuming-projects.md) |
 | استفاده از نسخهٔ جدید | [به‌روزرسانی نسخه](guides/version-updates.md) |
 | نمره‌دهی یافته | [نمره‌دهی شدت خطر](guides/severity-scoring.md) |

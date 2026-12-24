@@ -22,7 +22,8 @@
     "audit_trigger": {
       "enum": [
         "explicit_request",
-        "entry_prompt"
+        "entry_prompt",
+        "easy_start"
       ]
     },
     "triggered_by": {

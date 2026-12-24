@@ -75,6 +75,8 @@ def check_standards(cat):
 def check_docs():
     errors = []
     for path in sorted(ROOT.rglob("*.md")):
+        if "planning" in path.relative_to(ROOT).parts:
+            continue
         text, name = path.read_text(encoding="utf-8"), path.relative_to(ROOT)
         if not PERSIAN.search(text) or not re.search(r"[A-Za-z]{4}", PERSIAN.sub("", text)):
             errors.append(f"{name}: must contain English and Dari")

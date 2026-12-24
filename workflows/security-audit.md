@@ -2,8 +2,8 @@
 
 ## English
 
-1. **Confirm the trigger** in [AGENTS.md](../AGENTS.md). Record `explicit_request` or `entry_prompt`.
-2. **Confirm the scope.** Record the project, authorized paths, exclusions, branch, commit, uncommitted changes and framework version. If the target or scope is unclear, ask before reading further.
+1. **Confirm the trigger** in [AGENTS.md](../AGENTS.md). Record `explicit_request`, `entry_prompt` or `easy_start`. For `easy_start`, wait until the developer confirms the start.
+2. **Confirm the scope.** Record the project, authorized paths, exclusions, branch, commit, uncommitted changes and framework version. After an easy start, use the defaults in `AGENTS.md` unless the developer already gave different ones. If the target or scope is still unclear, ask before reading further.
 3. **Find the real stack.** Read the code, configuration, dependency files and tests. Do not assume a technology from the project name.
 4. **List every input** an outsider or user can control: routes and their parameters, uploads, webhooks, messages, imports, scheduled jobs that read outside data, and command arguments. Include alternative routes, old versions, background jobs and admin tools. Give each an ID and follow it to where it is used, including after it is stored. Before the audit ends, record one result for each:
    - `finding`: link the finding
@@ -27,8 +27,8 @@ Read files and run safe local checks only. Use synthetic data. Do not change pro
 
 ## دری
 
-1. **دلیل آغاز را تأیید کنید** مطابق [AGENTS.md](../AGENTS.md). مقدار `explicit_request` یا `entry_prompt` را ثبت کنید.
-2. **محدوده را مشخص کنید.** پروژه، مسیرهای مجاز، استثناها، برنچ، کامیت، تغییرات ثبت‌نشده و نسخهٔ چارچوب را ثبت کنید. اگر هدف یا محدوده روشن نیست، پیش از ادامهٔ خواندن بپرسید.
+1. **دلیل آغاز را تأیید کنید** مطابق [AGENTS.md](../AGENTS.md). مقدار `explicit_request`، `entry_prompt` یا `easy_start` را ثبت کنید. برای `easy_start` تا تأیید آغاز توسط توسعه‌دهنده صبر کنید.
+2. **محدوده را مشخص کنید.** پروژه، مسیرهای مجاز، استثناها، برنچ، کامیت، تغییرات ثبت‌نشده و نسخهٔ چارچوب را ثبت کنید. پس از آغاز آسان، اگر توسعه‌دهنده مقدار دیگری نداده باشد، پیش‌فرض‌های `AGENTS.md` را به کار ببرید. اگر هدف یا محدوده هنوز روشن نیست، پیش از ادامهٔ خواندن بپرسید.
 3. **تکنالوژی واقعی را پیدا کنید.** کد، تنظیمات، فایل‌های وابستگی و آزمایش‌ها را بخوانید. از روی نام پروژه حدس نزنید.
 4. **هر ورودی را فهرست کنید** که کاربر یا شخص بیرونی می‌تواند کنترول کند: مسیرها و پارامترهای آن‌ها، بارگذاری‌ها، webhookها، پیام‌ها، واردکردن معلومات، کارهای زمان‌بندی‌شده‌ای که معلومات بیرونی می‌خوانند و آرگومان‌های دستور. مسیرهای بدیل، نسخه‌های قدیمی، کارهای پس‌زمینه و ابزارهای مدیریتی را هم شامل کنید. به هر کدام شناسه بدهید و آن را تا محل استفاده، حتی پس از ذخیره، دنبال کنید. پیش از پایان بررسی، برای هر کدام یک نتیجه ثبت کنید:
    - `finding`: یافته را وصل کنید

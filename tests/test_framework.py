@@ -267,6 +267,19 @@ class Framework(unittest.TestCase):
         cat["modules"][0]["controls"][0]["baseline"] = None
         self.assertTrue(any("bad catalog entry" in e for e in vf.check_standards(cat)))
 
+    def test_easy_start_is_documented(self):
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        prompt = (ROOT / "guides" / "agent-entry-prompt.md").read_text(encoding="utf-8")
+        schema = (ROOT / "schemas" / "security-report.schema.json").read_text(encoding="utf-8")
+        self.assertIn("review the repo", agents)
+        self.assertIn("Should I start?", agents)
+        self.assertIn("yes go ahead", agents)
+        self.assertIn("مخزن را بررسی کن", agents)
+        self.assertIn("آیا شروع کنم؟", agents)
+        self.assertIn("بله، ادامه بده", agents)
+        self.assertEqual(vf.block(agents, "trigger-en"), vf.block(prompt, "trigger-en"))
+        self.assertIn("easy_start", schema)
+
     def test_tools_have_no_network_or_process_access(self):
         allowed = {"argparse", "json", "re", "sys", "datetime", "pathlib", "common"}
         for path in (ROOT / "tools").glob("*.py"):
