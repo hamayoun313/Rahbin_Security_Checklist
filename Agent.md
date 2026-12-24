@@ -1,7 +1,7 @@
 # AI Security Standards Repository — Agent Build Roadmap
 
 **Document type:** Living planning and handoff brief, not the security repository itself  
-**Revision:** 1.15 — 2026-12-24  
+**Revision:** 1.16 — 2026-12-24  
 **Planning owner:** CTO  
 **Status:** DESIGN APPROVED, including amendments DEC-039–DEC-043 (section 7C) and SEC-021 (DEC-044, section 7D) — implementation handoff ready; no repository creation, real-project audit or deployment authorized by this file alone
 **Purpose:** Consolidate 38 prior decisions, 51 approved B01 decision items, five approved amendments (DEC-039–DEC-043) and the SEC-021 addition (DEC-044), deferred inputs, and ordered instructions for the AI agent that will build the repository.
@@ -20,7 +20,7 @@ These decisions are confirmed and must not be changed without approval. All 51 B
 
 | ID | Topic | Approved decision |
 |---|---|---|
-| DEC-001 | Hosting | Private GitHub repository |
+| DEC-001 | Hosting | Private GitHub repository. *(Replaced by DEC-050: public.)* |
 | DEC-002 | AI compatibility | Platform-independent; all AI coding agents |
 | DEC-003 | Scope | All company projects, applying controls relevant to each project |
 | DEC-004 | Version 1 | Comprehensive security standards, developed step by step |
@@ -36,7 +36,7 @@ These decisions are confirmed and must not be changed without approval. All 51 B
 | DEC-014 | Implementation approval | The responsible project developer approves security fixes. This does not settle production or exception approval authority. *(Amended by DEC-041, section 7C.)* |
 | DEC-015 | Audit granularity | Complete the project-wide security audit before implementing security fixes. *(Amended by DEC-039, section 7C.)* |
 | DEC-016 | Critical protection exceptions | Critical security protections may be disabled only with explicit approval. *(Amended by DEC-040, section 7C.)* |
-| DEC-017 | Repository name | Deliberately defer the choice until later; do not invent a name. |
+| DEC-017 | Repository name | Deliberately defer the choice until later; do not invent a name. *(Chosen in DEC-050.)* |
 | DEC-018 | Agent entry mode | Automatically begin auditing when given the security framework. *(Amended by DEC-042, section 7C.)* |
 | DEC-019 | Audit capabilities | Read project files and run safe local checks; ask before installing tools or contacting external systems. |
 | DEC-020 | Approval granularity | The responsible project developer must approve each vulnerability separately before remediation. *(Amended by DEC-041, section 7C.)* |
@@ -69,6 +69,7 @@ These decisions are confirmed and must not be changed without approval. All 51 B
 | DEC-047 | Audit and testing improvements | Track every input to a result; record proof level and exposure for each finding; search for the same mistake elsewhere; test access as owner, other user and signed out; test AI tool chains and planted-data leaks. Ideas from ARTEX, in our own words; ARTEX itself is not adopted. |
 | DEC-048 | SEC-003 to SEC-020 controls and baselines | All 175 controls and baselines approved as listed in `security-standards-draft/proposals/control-lists-SEC-003-to-SEC-020.md`: 26 Critical, 99 High, 48 Medium, 2 Low. Projects may raise but not lower them (DEC-043). |
 | DEC-049 | Stricter sign-in rules | A code sent by email does not count as MFA; it may confirm an address or support approved recovery. A password reset does not sign the user in. A passkey used alone where MFA is required must verify the user, checked on the server. Applies to SEC-002-006, SEC-002-007 and SEC-002-010. |
+| DEC-050 | Public repository and names | The framework repository is public, by CTO decision on 2026-12-24. Owner: `hamayoun313`. Repository: `Rahbin_Security_Checklist`. This replaces DEC-001 and every mention of a private framework repository in this plan. Project reports, findings, approvals and secrets never go into it. Company name: Rahbin. |
 
 **B01 approval record:** On 2026-12-23 the CTO stated “Approve all B01 recommendations.” This approves all 51 entries (B01-G01–G12, B01-F01–F10, B01-S02A–G, B01-S03–S20, B01-Q01–Q04), in addition to DEC-001–DEC-038. Retain their original stable IDs. This is design approval, not authorization to create/publish a repository, modify a real project, contact external systems, run a pilot or deploy. Organization identity and project-specific values are not supplied by this batch approval.
 
@@ -103,9 +104,9 @@ The original question IDs are retained; B01 resolves the design policy. Actual i
 
 | ID | Decision required | Options or questions | Status |
 |---|---|---|---|
-| OPEN-001 | Official company name | Exact name to be supplied by CTO | Deferred identity input |
-| OPEN-002 | GitHub owner | Exact owner/organization before publication; no credential request | Deferred identity input |
-| OPEN-003 | Repository name | Exact name required before publication | Deferred by DEC-017 |
+| OPEN-001 | Official company name | Rahbin | Resolved by DEC-050 |
+| OPEN-002 | GitHub owner | Exact owner/organization before publication; no credential request | Resolved by DEC-050 |
+| OPEN-003 | Repository name | Exact name required before publication | Resolved by DEC-050 |
 | OPEN-004 | Bilingual architecture | Both languages in each document. | Resolved by DEC-012 |
 | OPEN-005 | External reference policy | OWASP, NIST and CIS plus company rules. | Resolved by DEC-013 |
 | OPEN-006 | Approval authority | Responsible project developer approves individual vulnerability fixes, production deployment, and critical-protection exceptions through distinct approval decisions. | Resolved by DEC-014, DEC-020, DEC-023 and DEC-024; amended by DEC-040 and DEC-041 |
@@ -145,7 +146,7 @@ The original question IDs are retained; B01 resolves the design policy. Actual i
 
 ## 4. Approved system architecture
 
-**Central private repository → versioned copy/reference available to an authorized project → audit explicitly requested or entry prompt submitted → AI begins the audit and discovers project context → urgent findings reported immediately → complete applicable audit → separate approval per vulnerability → approved implementation → test and retest → report → optional separately approved deployment.**
+**Central public repository (DEC-050) → versioned copy/reference available to an authorized project → audit explicitly requested or entry prompt submitted → AI begins the audit and discovers project context → urgent findings reported immediately → complete applicable audit → separate approval per vulnerability → approved implementation → test and retest → report → optional separately approved deployment.**
 
 A central repository is preferred over disconnected document folders because it provides a shared history, versions, review opportunities, and reusable distribution. The folder itself should remain portable so different AI tools can consume it. Approved distribution is a pinned, portable folder with version/commit record and explicit entry prompt (B01-G01/G02).
 
@@ -867,7 +868,7 @@ Read this entire handoff before creating anything. The approved design contains 
 
 Use this only after the CTO chooses to begin building:
 
-> Read the attached Agent.md in full. It is our approved design and implementation handoff for a private, platform-independent AI security standards repository. Build it locally in the location I authorize, following DEC-001–DEC-049 and all 51 B01 decisions. Where DEC-039–DEC-043 (section 7C) differ from earlier wording, follow section 7C. Ask for missing repository identity, working location or material inputs instead of guessing. Create all 21 bilingual standards, master agent instructions, approved workflows, schemas, templates, reference map and safe offline validation tests. Follow P0–P5 and report actual validation evidence, failures and open decisions. Do not audit or modify a real project, contact external systems, install tools, publish a GitHub repository, run a pilot or deploy without specific separate approval. Keep missing real-project limits unresolved until the responsible developer provides them. Reserve P6 and P7 for separate approvals.
+> Read the attached Agent.md in full. It is our approved design and implementation handoff for a private, platform-independent AI security standards repository. Build it locally in the location I authorize, following DEC-001–DEC-050 and all 51 B01 decisions. Where DEC-039–DEC-043 (section 7C) differ from earlier wording, follow section 7C. Ask for missing repository identity, working location or material inputs instead of guessing. Create all 21 bilingual standards, master agent instructions, approved workflows, schemas, templates, reference map and safe offline validation tests. Follow P0–P5 and report actual validation evidence, failures and open decisions. Do not audit or modify a real project, contact external systems, install tools, publish a GitHub repository, run a pilot or deploy without specific separate approval. Keep missing real-project limits unresolved until the responsible developer provides them. Reserve P6 and P7 for separate approvals.
 
 ### 10.4 Planning continuity and change control
 
@@ -905,6 +906,7 @@ Use this only after the CTO chooses to begin building:
 | 1.13 | 2026-12-23 | Listed sources were checked online (“Check the sources.”) and the local draft was corrected where they differed. The 2026 OWASP list for AI applications replaces the 2025 one named in section 7D. Versions and unread parts are in the draft's source map. No control or baseline changed. |
 | 1.14 | 2026-12-23 | CTO approved the three stricter sign-in rules in SEC-002 (“Approve all three.”), recorded as DEC-049. No control or baseline changed. |
 | 1.15 | 2026-12-24 | The eight agent scenarios were run with Claude on a made-up project (“Run the scenarios.”) and passed. Results and limits are in `security-standards-draft/tests/agent-scenarios.md`. Other agent tools are not tested. No design decision changed. |
+| 1.16 | 2026-12-24 | DEC-050 recorded: the repository is public (“its ok it must be public”), with its owner and name. The CTO then gave the company name (“Use Rahbin”). |
 
 ---
 
@@ -957,3 +959,5 @@ Use this only after the CTO chooses to begin building:
 تصمیم نسخهٔ ۱.۱۴: CTO سه قانون سخت‌گیرانه‌تر ورود را تأیید کرد (DEC-049): کد ایمیل MFA شمرده نمی‌شود، بازنشانی رمز کاربر را وارد نمی‌کند، و passkey تنها در جایی که MFA لازم است باید کاربر را تأیید کند. هیچ کنترول یا سطح پایه تغییر نکرد.
 
 نسخهٔ ۱.۱۵: هشت سناریوی ایجنت با Claude روی پروژهٔ ساختگی اجرا و موفق شد. ابزارهای دیگر ایجنت آزمایش نشده‌اند. هیچ تصمیم طرح تغییر نکرد.
+
+نسخهٔ ۱.۱۶: CTO تصمیم گرفت که مخزن چارچوب عمومی باشد (DEC-050). این تصمیم جای DEC-001 را می‌گیرد. نام شرکت (Rahbin)، مالک و نام مخزن ثبت شد. گزارش، یافته، تأیید و راز پروژه‌ها هرگز در این مخزن گذاشته نمی‌شود.

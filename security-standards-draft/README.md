@@ -1,8 +1,8 @@
 # Security Standards Framework (draft)
 
-**Company:** `<COMPANY-NAME>` · **GitHub owner:** `<GITHUB-OWNER>` · **Repository:** `<REPOSITORY-NAME>`
+**Company:** Rahbin · **GitHub owner:** `hamayoun313` · **Repository:** `Rahbin_Security_Checklist`
 
-Do not publish this repository while any of these placeholders remains.
+This repository is public, and this version is a draft. Do not use it in projects before a release is approved. Never add project reports, findings, approvals or secrets here.
 
 ## English
 
@@ -61,7 +61,7 @@ Passing checks show that the framework files are consistent. They do not show th
 
 **وضعیت:** پیش‌نویس است و هنوز نشر نشده. هر ۲۱ معیار، SEC-001 تا SEC-021، به‌صورت پیش‌نویس نوشته شده‌اند. بررسی‌های [مشارکت و نشر](guides/contribution-and-release.md) هنوز لازم است. [فهرست معیارها](standards/catalog.json) را ببینید.
 
-تا زمانی که نام شرکت، مالک GitHub و نام مخزن تعیین نشده‌اند، این مخزن نباید نشر شود.
+این مخزن عمومی است و این نسخه پیش‌نویس است. پیش از تأیید نشر رسمی، آن را در پروژه‌ها استفاده نکنید. گزارش، یافته، تأیید یا راز هیچ پروژه‌ای را در اینجا نگذارید.
 
 | نیاز | محل |
 |---|---|

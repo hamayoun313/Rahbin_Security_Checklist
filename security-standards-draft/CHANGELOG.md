@@ -1,5 +1,17 @@
 # Changelog / فهرست تغییرات
 
+## 0.8.2-draft — 2026-12-24
+
+**English**
+
+- Added the company name, GitHub owner and repository name.
+- The README now says that the repository is public and must not hold project reports, findings, approvals or secrets.
+
+**دری**
+
+- نام شرکت، مالک GitHub و نام مخزن اضافه شد.
+- README اکنون می‌گوید که مخزن عمومی است و نباید گزارش، یافته، تأیید یا راز پروژه‌ها در آن باشد.
+
 ## 0.8.1-draft — 2026-12-24
 
 **English**

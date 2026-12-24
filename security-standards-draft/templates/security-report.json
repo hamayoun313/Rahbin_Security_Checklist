@@ -1,7 +1,7 @@
 {
   "synthetic": false,
   "report_id": "REPLACE",
-  "framework_version": "0.8.1-draft",
+  "framework_version": "0.8.2-draft",
   "project_id": "REPLACE",
   "audit_trigger": "explicit_request",
   "triggered_by": "REPLACE",
